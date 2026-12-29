@@ -1,0 +1,2523 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#ec4899">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Leesavontuur">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>Leesavontuur 3.0 ✨</title>
+
+    <!-- Inline SVG App-Icoon voor iPhone & iPad beginscherm -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='72'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='102'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E">
+
+    <!-- Dynamisch PWA Manifest -->
+    <script>
+        (function injectManifest() {
+            const iconSvg = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f472b6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-size='290'%3E%F0%9F%90%BE%3C/text%3E%3C/svg%3E";
+            const manifest = {
+                name: "Leesavontuur 3.0",
+                short_name: "Leesavontuur",
+                description: "Interactief leesavontuur met Tamagotchi diertje, aankleedpoppetje en stickers",
+                start_url: ".",
+                display: "standalone",
+                background_color: "#FDF2F8",
+                theme_color: "#ec4899",
+                icons: [
+                    { src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+                    { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+                ]
+            };
+            const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+            const link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = URL.createObjectURL(blob);
+            document.head.appendChild(link);
+        })();
+    </script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Andika (schoolschrift open 'a' & 'g') & Nunito (vriendelijk rond) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --font-ui: 'Nunito', system-ui, -apple-system, sans-serif;
+            --font-read: 'Andika', 'Nunito', sans-serif;
+            --safe-top: env(safe-area-inset-top, 0px);
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        html, body {
+            height: 100dvh;
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            overscroll-behavior-y: none;
+            font-family: var(--font-ui);
+            touch-action: manipulation;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+            transition: background 0.5s ease;
+        }
+
+        /* 6 App Achtergrondthema's */
+        body.theme-lucht { background: linear-gradient(155deg, #FEF9C3 0%, #DCFCE7 50%, #E0F2FE 100%); }
+        body.theme-eenhoorn { background: linear-gradient(155deg, #FCE7F3 0%, #F3E8FF 52%, #E0E7FF 100%); }
+        body.theme-regenboog { background: linear-gradient(145deg, #FFE4E6 0%, #FEF3C7 25%, #D1FAE5 50%, #DBEAFE 75%, #F3E8FF 100%); }
+        body.theme-zeemeermin { background: linear-gradient(155deg, #CCFBF1 0%, #A5F3FC 50%, #BAE6FD 100%); }
+        body.theme-toverbos { background: linear-gradient(155deg, #D1FAE5 0%, #A7F3D0 48%, #FEF08A 100%); }
+        body.theme-sneeuw { background: linear-gradient(155deg, #E0F2FE 0%, #F0F9FF 50%, #E2E8F0 100%); }
+
+        .font-read {
+            font-family: var(--font-read);
+            letter-spacing: 0.025em;
+        }
+
+        .app-shell {
+            display: flex;
+            flex-direction: column;
+            height: 100dvh;
+            padding-top: var(--safe-top);
+            position: relative;
+            z-index: 10;
+        }
+
+        .scroll-area {
+            flex: 1;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: contain;
+        }
+
+        .bottom-safe {
+            padding-bottom: calc(0.45rem + var(--safe-bottom));
+        }
+
+        /* 3D Knoppen */
+        .btn-3d {
+            transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.1s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(3px) scale(0.97);
+        }
+
+        /* Ambient achtergronddeeltjes */
+        #ambient-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .ambient-particle {
+            position: absolute;
+            opacity: 0.4;
+            animation: floatAmbient var(--dur, 12s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+        @keyframes floatAmbient {
+            0%, 100% { transform: translateY(0) translateX(0) rotate(0deg); }
+            50% { transform: translateY(-18px) translateX(10px) rotate(10deg); }
+        }
+
+        /* Animaties */
+        @keyframes cardPop {
+            0% { opacity: 0; transform: scale(0.94) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-card-pop { animation: cardPop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+        @keyframes starPop {
+            0% { transform: scale(1); }
+            45% { transform: scale(1.35) rotate(-6deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        .star-pop { animation: starPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        @keyframes petBreathe {
+            0%, 100% { transform: translateY(0px) scaleY(1); }
+            50% { transform: translateY(-4px) scaleY(1.03); }
+        }
+        .pet-breathe { animation: petBreathe 2.6s ease-in-out infinite; }
+
+        @keyframes petMunch {
+            0%, 100% { transform: scale(1) translateY(0); }
+            25% { transform: scale(1.12, 0.92) translateY(4px); }
+            50% { transform: scale(0.95, 1.08) translateY(-8px); }
+            75% { transform: scale(1.08, 0.95) translateY(2px); }
+        }
+        .pet-munch { animation: petMunch 0.5s ease-in-out 2; }
+
+        @keyframes cheerJump {
+            0%, 100% { transform: translateY(0) scale(1); }
+            35% { transform: translateY(-16px) scale(1.08) rotate(-3deg); }
+            65% { transform: translateY(-6px) scale(1.04) rotate(3deg); }
+        }
+        .cheer-jump { animation: cheerJump 0.55s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-10deg) scale(1.08); }
+            30% { transform: rotate(10deg) scale(1.08); }
+            45% { transform: rotate(-6deg) scale(1.04); }
+            60% { transform: rotate(0deg) scale(1); }
+        }
+        .animate-gift { animation: giftWiggle 2.2s ease-in-out infinite; }
+
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.8); }
+            100% { opacity: 0; transform: translate(-50%, -65px) scale(1.3); }
+        }
+        .float-feedback {
+            position: absolute;
+            pointer-events: none;
+            z-index: 40;
+            animation: floatUpFade 0.95s ease-out forwards;
+        }
+
+        @keyframes chestWobble1 {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-9deg) scale(1.07); }
+            75% { transform: rotate(9deg) scale(1.07); }
+        }
+        @keyframes chestWobble2 {
+            0%, 100% { transform: rotate(0deg) scale(1.08); }
+            20% { transform: rotate(-15deg) scale(1.16); }
+            45% { transform: rotate(15deg) scale(1.16); }
+            70% { transform: rotate(-10deg) scale(1.12); }
+        }
+        .wobble-1 { animation: chestWobble1 0.36s ease-in-out; }
+        .wobble-2 { animation: chestWobble2 0.42s ease-in-out; }
+
+        .bonus-card-glow {
+            border-color: #F59E0B !important;
+            background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 100%) !important;
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.35), 0 10px 25px rgba(0, 0, 0, 0.06) !important;
+        }
+
+        .letter-highlight {
+            color: #DB2777;
+            background-color: #FCE7F3;
+            border-radius: 0.4rem;
+            padding: 0 0.06em;
+            font-weight: 700;
+            box-shadow: inset 0 -3px 0 #F9A8D4;
+        }
+
+        /* Stickerwereld achtergronden */
+        .scene-weide { background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 46%, #86EFAC 46%, #4ADE80 100%); }
+        .scene-kasteel { background: linear-gradient(180deg, #FBCFE8 0%, #E9D5FF 46%, #A7F3D0 46%, #6EE7B7 100%); }
+        .scene-snoep { background: linear-gradient(180deg, #FEF08A 0%, #FBCFE8 48%, #FDA4AF 48%, #F472B6 100%); }
+        .scene-sneeuw { background: linear-gradient(180deg, #93C5FD 0%, #DBEAFE 44%, #F8FAFC 44%, #E2E8F0 100%); }
+
+        .placed-sticker {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+            touch-action: none;
+            line-height: 1;
+            filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+        }
+        .placed-sticker.selected {
+            filter: drop-shadow(0 0 12px rgba(236, 72, 153, 0.9));
+            z-index: 25;
+        }
+
+        #reading-card { touch-action: pan-y; will-change: transform; }
+        #confetti-canvas { position: fixed; inset: 0; pointer-events: none; z-index: 100; }
+    </style>
+</head>
+<body class="text-slate-800 theme-lucht">
+
+    <!-- Zwevende thema-deeltjes -->
+    <div id="ambient-layer" aria-hidden="true"></div>
+
+    <!-- Confetti overlay -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="app-shell max-w-4xl mx-auto w-full">
+
+        <!-- =================================================================
+             1. VASTE BOVENBALK
+             ================================================================= -->
+        <header class="px-3 sm:px-5 py-2 flex items-center justify-between gap-2 bg-white/85 backdrop-blur-md border-b border-white/80 shadow-sm shrink-0 z-20">
+            <div class="flex items-center gap-2 min-w-0">
+                <button id="header-back-btn" onclick="handleHeaderBack()" class="hidden w-9 h-9 rounded-2xl bg-pink-50 hover:bg-pink-100 flex items-center justify-center text-lg font-extrabold text-pink-600 btn-3d shrink-0" aria-label="Terug">
+                    ←
+                </button>
+                <div class="flex items-center gap-1.5 truncate">
+                    <span id="header-title-emoji" class="text-xl">✨</span>
+                    <span id="header-title" class="font-extrabold text-pink-600 text-base sm:text-xl truncate">Leesavontuur</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <!-- Pet mini-status pill -->
+                <button onclick="openTab('pet')" id="header-pet-pill" class="relative flex items-center gap-1 bg-purple-50 border-2 border-purple-200 px-2.5 py-1 rounded-2xl font-extrabold text-purple-800 text-sm shadow-sm btn-3d" title="Ga naar je diertje">
+                    <span id="header-pet-emoji" class="text-base leading-none">🐱</span>
+                    <span id="header-pet-alert" class="hidden w-2.5 h-2.5 rounded-full bg-rose-500 border border-white animate-pulse"></span>
+                </button>
+
+                <!-- Sterren teller -->
+                <div id="header-stars-pill" class="flex items-center gap-1 bg-amber-100 border-2 border-amber-300 px-2.5 py-1 rounded-2xl font-extrabold text-amber-800 text-sm sm:text-base shadow-sm">
+                    <span>⭐</span>
+                    <span id="header-stars">60</span>
+                </div>
+
+                <!-- Geluid -->
+                <button onclick="toggleSound()" class="w-9 h-9 bg-white border-2 border-pink-100 text-pink-600 rounded-2xl flex items-center justify-center btn-3d shadow-sm" aria-label="Geluid">
+                    <span id="sound-icon" class="text-base">🔊</span>
+                </button>
+
+                <!-- Ouder-menu -->
+                <button onclick="openParentModal()" class="w-9 h-9 bg-white/90 hover:bg-slate-100 border-2 border-slate-200 text-slate-600 rounded-2xl flex items-center justify-center btn-3d shadow-sm" aria-label="Ouder-menu">
+                    <span class="text-base">⚙️</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- =================================================================
+             2. MIDDENGEDEELTE (ALLE SCHERMEN)
+             ================================================================= -->
+        <main class="scroll-area px-3 sm:px-5 py-3 flex flex-col">
+
+            <!-- =============================================================
+                 TAB 1: LEZEN (HOME)
+                 ============================================================= -->
+            <section id="screen-home" class="space-y-3.5 pb-6 animate-card-pop">
+                <!-- Dagmissie voor het Diertje + Dagelijks Cadeautje -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                    <div id="daily-mission-banner" class="md:col-span-2 bg-white/95 backdrop-blur rounded-3xl p-3.5 shadow-sm border-2 border-pink-200 flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-pink-100 to-purple-100 border border-pink-200 flex items-center justify-center text-2xl shrink-0">
+                            🐾
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div id="mission-title" class="text-sm sm:text-base font-extrabold text-pink-600 leading-tight">
+                                Dagmissie: Lees vandaag 1 rondje!
+                            </div>
+                            <div id="mission-sub" class="text-xs font-bold text-slate-500 mt-0.5">
+                                Beloning: Gratis traktatie 🍓 + 20 ⭐ voor je diertje!
+                            </div>
+                        </div>
+                        <span id="mission-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0">
+                            0 / 1
+                        </span>
+                    </div>
+
+                    <!-- Dagelijks Cadeautje -->
+                    <button id="daily-gift-btn" onclick="claimDailyGift()" class="bg-gradient-to-r from-amber-100 via-pink-100 to-purple-100 rounded-3xl p-3.5 shadow-sm border-2 border-amber-300 flex items-center justify-center gap-3 btn-3d text-left">
+                        <span id="daily-gift-icon" class="text-3xl animate-gift shrink-0">🎁</span>
+                        <div class="min-w-0">
+                            <div id="daily-gift-title" class="font-extrabold text-amber-900 text-sm sm:text-base leading-tight">Dagelijks Cadeautje!</div>
+                            <div id="daily-gift-sub" class="text-xs font-extrabold text-pink-600 mt-0.5">Tik voor +15 ⭐</div>
+                        </div>
+                    </button>
+                </div>
+
+                <!-- Boekje Selector Pills -->
+                <div class="grid grid-cols-2 gap-2 bg-white/75 p-1.5 rounded-2xl border border-white shadow-sm">
+                    <button id="book-pill-2" onclick="selectBook(2)" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d bg-pink-500 text-white shadow">
+                        🌟 Boekje 2 (Nieuw!)
+                    </button>
+                    <button id="book-pill-1" onclick="selectBook(1)" class="py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d text-slate-600 hover:bg-white/80">
+                        📚 Boekje 1 (Dag 9-19)
+                    </button>
+                </div>
+
+                <!-- Grid met leesdagen -->
+                <div id="days-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+            </section>
+
+            <!-- =============================================================
+                 DAG-KEUZESCHERM (1. Woordjes -> 2. Zinnetjes -> 3. Verhaal)
+                 ============================================================= -->
+            <section id="screen-day-menu" class="hidden space-y-4 pb-6 max-w-xl mx-auto w-full animate-card-pop">
+                <div class="bg-white/95 backdrop-blur rounded-[2rem] p-5 sm:p-6 shadow-md border-2 border-white text-center space-y-4">
+                    <div class="flex flex-col items-center">
+                        <span id="dm-emoji" class="text-6xl pet-breathe">🐾</span>
+                        <div id="dm-badge" class="hidden mt-2 bg-pink-100 text-pink-700 border border-pink-300 text-xs font-extrabold px-3 py-0.5 rounded-full">klank ie</div>
+                        <h2 id="dm-title" class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-1">Dag 20</h2>
+                        <p class="text-slate-500 text-sm font-bold">Volg het verhaaltje en verdien sterren + XP voor je diertje! 🎁</p>
+                    </div>
+                    <div id="dm-buttons" class="grid grid-cols-1 gap-2.5 text-left"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 LEESSCHERM (100% POSITIEF, SWIPE + POPPETJE & DIERTJE)
+                 ============================================================= -->
+            <section id="screen-play" class="hidden flex-1 flex flex-col justify-between gap-2.5 min-h-0 max-w-2xl mx-auto w-full animate-card-pop">
+                <!-- Voortgang & Mini Poppetje + Diertje -->
+                <div class="bg-white/90 backdrop-blur rounded-3xl p-2.5 sm:p-3 shadow-sm border-2 border-white shrink-0">
+                    <div class="flex items-center gap-2.5">
+                        <div id="play-buddies-wrap" class="relative flex items-end bg-gradient-to-b from-pink-50 to-amber-50 rounded-2xl border border-pink-200 px-1.5 pt-0.5 shrink-0">
+                            <div id="play-avatar-svg" class="w-12 h-14 sm:w-14 sm:h-16"></div>
+                            <div id="play-pet-svg" class="w-9 h-9 -ml-2 mb-0.5"></div>
+                            <div id="play-speech-bubble" class="hidden absolute -top-3 left-1/2 -translate-x-1/2 bg-pink-500 text-white text-[11px] font-extrabold px-2 py-0.5 rounded-full shadow whitespace-nowrap z-10">
+                                Knap! ⭐
+                            </div>
+                        </div>
+
+                        <div class="flex-1 min-w-0 space-y-1.5">
+                            <div class="flex items-center justify-between gap-1.5 text-xs font-extrabold">
+                                <span id="play-progress-text" class="text-slate-500">Kaartje 1 van 12</span>
+                                <div class="flex items-center gap-1.5">
+                                    <span id="play-combo-badge" class="bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">🌈 0</span>
+                                    <button id="kleurhulp-btn" onclick="toggleKleurhulp()" class="px-2.5 py-0.5 rounded-full border font-extrabold transition btn-3d bg-pink-100 border-pink-300 text-pink-700">
+                                        🎨 Kleur de letter
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="flex-1 h-3 bg-pink-100 rounded-full overflow-hidden border border-pink-200">
+                                    <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-pink-400 via-purple-400 to-emerald-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+                                </div>
+                                <span class="text-lg leading-none">🎁</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Combo-feestje toast -->
+                <div id="combo-toast" class="hidden pointer-events-none fixed inset-x-0 top-20 z-50 flex justify-center px-4">
+                    <div class="bg-gradient-to-r from-pink-500 via-amber-400 to-emerald-400 text-white font-extrabold text-base sm:text-xl px-6 py-2.5 rounded-full shadow-xl border-2 border-white animate-card-pop">
+                        🌈 5 op een rij! +5 Bonussterren! ⭐
+                    </div>
+                </div>
+
+                <!-- Swipebare Leeskaart -->
+                <div class="flex-1 flex items-center justify-center relative min-h-[190px]">
+                    <div id="reading-card" class="w-full h-full max-h-[370px] bg-white rounded-[2.2rem] p-5 sm:p-10 shadow-xl border-4 border-pink-200 flex flex-col items-center justify-center text-center relative select-none">
+                        <div id="bonus-card-badge" class="hidden absolute top-3 right-3 bg-amber-100 text-amber-800 border-2 border-amber-400 px-3 py-0.5 rounded-full text-xs font-extrabold flex items-center gap-1 shadow-sm">
+                            ✨ Bonusster! (+2 ⭐)
+                        </div>
+                        <div id="story-subtitle" class="hidden absolute top-3.5 left-4 text-xs font-extrabold text-slate-400">
+                            📖 verhaal
+                        </div>
+                        <div id="reading-text" class="font-read font-bold text-slate-800 leading-snug break-words max-w-full">
+                            dier
+                        </div>
+                        <div id="feedback-banner" class="mt-4 min-h-[26px] text-sm sm:text-base font-extrabold transition-opacity duration-200 opacity-0 text-emerald-600">
+                            Super goed gelezen! ⭐
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 100% Positieve Onderste Balk -->
+                <div class="shrink-0 pt-1 pb-1.5">
+                    <div class="flex items-stretch gap-3">
+                        <button onclick="handleSilentRetry()" class="w-[26%] sm:w-[22%] min-w-[78px] min-h-[62px] sm:min-h-[70px] flex flex-col items-center justify-center bg-purple-50 hover:bg-purple-100 active:bg-purple-200 border-2 border-purple-200 text-purple-700 rounded-2xl shadow-[0_4px_0_#DDD6FE] btn-3d px-1">
+                            <span class="text-xl leading-none">✨</span>
+                            <span class="text-xs font-extrabold leading-tight mt-0.5">nog eens</span>
+                        </button>
+                        <button onclick="handleGood()" class="flex-1 min-h-[62px] sm:min-h-[70px] flex items-center justify-center gap-2.5 bg-gradient-to-b from-emerald-400 to-emerald-500 hover:from-emerald-500 hover:to-emerald-600 text-white font-extrabold rounded-2xl shadow-[0_5px_0_#059669] btn-3d text-2xl sm:text-3xl">
+                            <span>Gelezen!</span>
+                            <span class="text-2xl sm:text-3xl">🌟</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 SCHATKIST & STICKER KIEZEN (EINDE RONDJE)
+                 ============================================================= -->
+            <section id="screen-celebrate" class="hidden flex-1 flex flex-col justify-center pb-6 max-w-xl mx-auto w-full animate-card-pop">
+                <div class="bg-white/95 rounded-[2.2rem] p-6 sm:p-8 shadow-xl border-4 border-amber-300 text-center space-y-4">
+                    <div id="chest-phase" class="space-y-4 py-2">
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-pink-600">Jeej! Ronde klaar! 🎉</h2>
+                        <p class="text-slate-600 text-base font-bold">Tik <span id="chest-taps-left" class="text-amber-600">3 keer</span> op de schatkist!</p>
+                        <div class="py-2">
+                            <button id="chest-btn" onclick="tapChest()" class="text-8xl sm:text-9xl transition-transform active:scale-95 cursor-pointer select-none">🎁</button>
+                        </div>
+                        <div class="flex justify-center gap-3">
+                            <span id="chest-dot-1" class="w-4 h-4 rounded-full bg-amber-100 border-2 border-amber-400 transition-all"></span>
+                            <span id="chest-dot-2" class="w-4 h-4 rounded-full bg-amber-100 border-2 border-amber-400 transition-all"></span>
+                            <span id="chest-dot-3" class="w-4 h-4 rounded-full bg-amber-100 border-2 border-amber-400 transition-all"></span>
+                        </div>
+                    </div>
+
+                    <div id="sticker-pick-phase" class="hidden space-y-4">
+                        <div class="text-5xl pet-breathe">✨🏆✨</div>
+                        <div>
+                            <h2 id="sticker-pick-title" class="text-2xl font-extrabold text-pink-600">Kies jouw nieuwe sticker!</h2>
+                            <p id="sticker-pick-sub" class="text-amber-600 font-extrabold text-sm mt-0.5">+25 Sterren ⭐ &amp; +10 Hartjes-XP 💖 voor je diertje!</p>
+                            <p id="mission-reward-note" class="hidden mt-1 text-xs font-extrabold text-emerald-600 bg-emerald-50 border border-emerald-200 rounded-xl py-1 px-2">
+                                🎉 Dagmissie gehaald! +20 extra ⭐ &amp; gratis Aardbei 🍓 in de voorraadkast!
+                            </p>
+                        </div>
+                        <div id="sticker-choices" class="grid grid-cols-3 gap-3 py-1"></div>
+                    </div>
+
+                    <div id="post-sticker-actions" class="hidden space-y-3 pt-1">
+                        <p class="text-emerald-600 font-extrabold text-lg">✨ Super! Je diertje is super trots op je! ✨</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button onclick="openTab('pet')" class="bg-purple-500 hover:bg-purple-600 text-white font-extrabold py-3 px-4 rounded-2xl shadow-[0_4px_0_#7E22CE] btn-3d text-sm sm:text-base">
+                                Naar Diertje 🐾
+                            </button>
+                            <button onclick="replayCurrentSession()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-4 rounded-2xl shadow-[0_4px_0_#059669] btn-3d text-sm sm:text-base">
+                                Nog een keer 🔄
+                            </button>
+                            <button onclick="openTab('home')" class="bg-pink-500 hover:bg-pink-600 text-white font-extrabold py-3 px-4 rounded-2xl shadow-[0_4px_0_#DB2777] btn-3d text-sm sm:text-base">
+                                Leesdagen 📖
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 2: TAMAGOTCHI DIERTJE ("🐾 Diertje")
+                 ============================================================= -->
+            <section id="screen-pet" class="hidden space-y-3 pb-6 animate-card-pop">
+                <!-- Bovenste kaart: Naam, Level & Live SVG Hok/Kamertje -->
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-3.5 sm:p-4 shadow-md border-2 border-white space-y-3">
+                    <!-- Naam & Level Balk -->
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 bg-pink-50 px-3 py-1 rounded-2xl border border-pink-200">
+                            <span id="pet-badge-emoji" class="text-xl">🐱</span>
+                            <input id="pet-name-input" type="text" maxlength="14" oninput="renamePet(this.value)" class="w-24 sm:w-28 text-sm sm:text-base font-extrabold text-pink-700 bg-transparent focus:outline-none select-text" value="Minoes">
+                            <span class="text-xs text-pink-400">✏️</span>
+                        </div>
+                        <div class="flex items-center gap-2 flex-1 min-w-[160px] justify-end">
+                            <span id="pet-level-label" class="text-xs font-extrabold text-purple-700 bg-purple-100 border border-purple-200 px-2.5 py-1 rounded-full whitespace-nowrap">
+                                Lv.1 Baby
+                            </span>
+                            <div class="w-24 sm:w-32 h-3 bg-purple-100 rounded-full overflow-hidden border border-purple-200" title="Hartjes-XP">
+                                <div id="pet-xp-fill" class="h-full bg-gradient-to-r from-pink-400 to-purple-500 rounded-full transition-all duration-300" style="width: 10%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- LIVE INTERACTIEF SVG HOK / KAMERTJE -->
+                    <div id="pet-room-stage" class="relative w-full h-60 sm:h-72 rounded-3xl border-4 border-white shadow-inner overflow-hidden select-none">
+                        <!-- Achtergrond & Meubels SVG -->
+                        <div id="pet-room-svg" class="absolute inset-0 w-full h-full"></div>
+
+                        <!-- Spreekwolkje van het diertje -->
+                        <div id="pet-speech-bubble" class="absolute top-3 left-1/2 -translate-x-1/2 bg-white/95 border-2 border-pink-200 text-slate-700 text-xs sm:text-sm font-extrabold px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap z-20 transition-all">
+                            Hoi! Ik ben blij! 💖
+                        </div>
+
+                        <!-- Het Geanimeerde SVG Diertje in het midden -->
+                        <div id="pet-character-wrap" onclick="petTouchAction(event)" class="absolute left-1/2 bottom-6 -translate-x-1/2 w-36 h-36 sm:w-44 sm:h-44 cursor-pointer z-10 flex items-center justify-center">
+                            <div id="pet-main-svg" class="w-full h-full pet-breathe"></div>
+                        </div>
+
+                        <!-- Interactieve Laag voor Kammen/Badderen & Spelletje -->
+                        <div id="pet-interactive-layer" class="absolute inset-0 z-20 pointer-events-none"></div>
+                    </div>
+
+                    <!-- 3 Duidelijke Statusbalken -->
+                    <div class="grid grid-cols-3 gap-2">
+                        <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-2">
+                            <div class="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-rose-800 mb-1">
+                                <span>🍎 Buikje</span>
+                                <span id="stat-hunger-val">85%</span>
+                            </div>
+                            <div class="h-2.5 bg-white rounded-full overflow-hidden border border-rose-200">
+                                <div id="stat-hunger-bar" class="h-full bg-gradient-to-r from-rose-400 to-orange-400 rounded-full transition-all duration-300" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-2">
+                            <div class="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-sky-800 mb-1">
+                                <span>✨ Vachtje</span>
+                                <span id="stat-clean-val">85%</span>
+                            </div>
+                            <div class="h-2.5 bg-white rounded-full overflow-hidden border border-sky-200">
+                                <div id="stat-clean-bar" class="h-full bg-gradient-to-r from-sky-400 to-cyan-400 rounded-full transition-all duration-300" style="width: 85%"></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-pink-50/80 border border-pink-200 rounded-2xl p-2">
+                            <div class="flex items-center justify-between text-[11px] sm:text-xs font-extrabold text-pink-800 mb-1">
+                                <span>💖 Blij</span>
+                                <span id="stat-happy-val">85%</span>
+                            </div>
+                            <div class="h-2.5 bg-white rounded-full overflow-hidden border border-pink-200">
+                                <div id="stat-happy-bar" class="h-full bg-gradient-to-r from-pink-400 to-purple-400 rounded-full transition-all duration-300" style="width: 85%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 Verzorgings-Tabs -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button id="pet-mode-feed" onclick="setPetMode('feed')" class="py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d">🍎 Voeren</button>
+                        <button id="pet-mode-groom" onclick="setPetMode('groom')" class="py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d">🪮 Kammen</button>
+                        <button id="pet-mode-play" onclick="setPetMode('play')" class="py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d">🎾 Spelen</button>
+                        <button id="pet-mode-room" onclick="setPetMode('room')" class="py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d">🛋️ Hok</button>
+                    </div>
+
+                    <!-- Dynamische inhoud van gekozen verzorgingsmodus -->
+                    <div id="pet-mode-content" class="pt-1"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 3: POPPETJE & BOETIEK ("👗 Poppetje")
+                 ============================================================= -->
+            <section id="screen-avatar" class="hidden space-y-3.5 pb-6 animate-card-pop">
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-4 shadow-md border-2 border-white space-y-4">
+                    <!-- Podium -->
+                    <div class="bg-gradient-to-b from-pink-50 via-purple-50 to-amber-50 rounded-3xl p-4 border-2 border-pink-100 flex flex-col items-center">
+                        <div id="studio-avatar-svg" class="w-40 h-48 sm:w-44 sm:h-52"></div>
+                        <div class="mt-2 flex items-center gap-2 bg-white/90 px-3 py-1.5 rounded-2xl border border-pink-200 shadow-sm">
+                            <span class="text-xs font-extrabold text-pink-500">Naam:</span>
+                            <input id="avatar-name-input" type="text" maxlength="16" oninput="updateAvatarName(this.value)" class="w-28 text-sm font-extrabold text-slate-700 bg-transparent focus:outline-none select-text" value="Sterre">
+                            <span class="text-xs text-slate-400">✏️</span>
+                        </div>
+                    </div>
+
+                    <!-- Sub-tabs: Uiterlijk, Kleding, Sieraden & Magie, Werelden -->
+                    <div class="flex gap-1.5 overflow-x-auto pb-1">
+                        <button id="av-tab-looks" onclick="setAvatarTab('looks')" class="px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d">💇‍♀️ Uiterlijk</button>
+                        <button id="av-tab-outfits" onclick="setAvatarTab('outfits')" class="px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d">👗 Jurkjes</button>
+                        <button id="av-tab-acc" onclick="setAvatarTab('acc')" class="px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d">💎 Sieraden &amp; Vleugels</button>
+                        <button id="av-tab-themes" onclick="setAvatarTab('themes')" class="px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d">🌈 Werelden</button>
+                    </div>
+
+                    <div id="avatar-content" class="space-y-4"></div>
+                </div>
+            </section>
+
+            <!-- =============================================================
+                 TAB 4: STICKERBOEK 2.0 ("🎨 Stickers")
+                 ============================================================= -->
+            <section id="screen-stickers" class="hidden space-y-3 pb-6 animate-card-pop">
+                <div class="bg-white/95 backdrop-blur rounded-3xl p-4 shadow-md border-2 border-white space-y-3">
+                    <!-- 4 Werelden -->
+                    <div class="grid grid-cols-4 gap-1.5">
+                        <button onclick="setScene('weide')" id="scene-btn-weide" class="py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d">🌼 Weide</button>
+                        <button onclick="setScene('kasteel')" id="scene-btn-kasteel" class="py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d">🏰 Kasteel</button>
+                        <button onclick="setScene('snoep')" id="scene-btn-snoep" class="py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d">🍭 Snoep</button>
+                        <button onclick="setScene('sneeuw')" id="scene-btn-sneeuw" class="py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d">🏔️ Sneeuw</button>
+                    </div>
+
+                    <!-- Plakplaat -->
+                    <div id="sticker-canvas" class="relative w-full h-72 sm:h-96 rounded-3xl border-4 border-white shadow-inner overflow-hidden scene-weide">
+                        <div id="scene-decor" class="pointer-events-none absolute inset-0 select-none"></div>
+                        <div id="placed-stickers-layer" class="absolute inset-0"></div>
+                    </div>
+
+                    <!-- Bewerken balk -->
+                    <div id="sticker-edit-bar" class="hidden bg-pink-50 border-2 border-pink-200 rounded-2xl p-2 flex items-center justify-between gap-2">
+                        <span class="text-xs font-extrabold text-pink-800 pl-2">Gekozen: <span id="edit-sticker-emoji" class="text-xl"></span></span>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="resizeSelectedSticker(-10)" class="w-9 h-9 bg-white border border-pink-300 rounded-xl font-extrabold text-lg text-pink-800 btn-3d">−</button>
+                            <button onclick="resizeSelectedSticker(10)" class="w-9 h-9 bg-white border border-pink-300 rounded-xl font-extrabold text-lg text-pink-800 btn-3d">+</button>
+                            <button onclick="deleteSelectedSticker()" class="px-3 h-9 bg-rose-100 border border-rose-300 rounded-xl font-extrabold text-xs text-rose-700 btn-3d">Weg 🗑️</button>
+                        </div>
+                    </div>
+
+                    <!-- Stickerbak met Set 2 (Nieuw!) & Set 1 -->
+                    <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex gap-1.5">
+                                <button id="st-set-2" onclick="setStickerTraySet(2)" class="px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-amber-400 text-amber-950">✨ Set 2 (Nieuw)</button>
+                                <button id="st-set-1" onclick="setStickerTraySet(1)" class="px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-white text-slate-600 border border-amber-200">📚 Set 1</button>
+                            </div>
+                            <button onclick="clearCurrentScene()" class="text-[11px] font-extrabold text-rose-500 hover:underline">Plaat leegmaken</button>
+                        </div>
+                        <div id="sticker-tray" class="flex flex-wrap gap-2 min-h-[48px]"></div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- =================================================================
+             3. VASTE ONDERBALK (4 TABS)
+             ================================================================= -->
+        <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md border-t border-white/80 px-2 pt-1.5 bottom-safe shrink-0 z-20">
+            <div class="grid grid-cols-4 gap-1.5 max-w-2xl mx-auto">
+                <button id="tab-home" onclick="openTab('home')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d bg-pink-100 text-pink-600">
+                    <span class="text-xl leading-none">📖</span>
+                    <span class="mt-0.5">Lezen</span>
+                </button>
+                <button id="tab-pet" onclick="openTab('pet')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d text-slate-500 relative">
+                    <span class="text-xl leading-none">🐾</span>
+                    <span class="mt-0.5">Diertje</span>
+                    <span id="nav-pet-alert" class="hidden absolute top-1 right-4 sm:right-9 w-2.5 h-2.5 rounded-full bg-rose-500 border border-white animate-pulse"></span>
+                </button>
+                <button id="tab-avatar" onclick="openTab('avatar')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d text-slate-500">
+                    <span class="text-xl leading-none">👗</span>
+                    <span class="mt-0.5">Poppetje</span>
+                </button>
+                <button id="tab-stickers" onclick="openTab('stickers')" class="flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d text-slate-500 relative">
+                    <span class="text-xl leading-none">🎨</span>
+                    <span class="mt-0.5">Stickers</span>
+                    <span id="nav-sticker-badge" class="absolute top-0.5 right-3 sm:right-7 bg-amber-400 text-amber-950 text-[10px] font-extrabold px-1.5 rounded-full">3</span>
+                </button>
+            </div>
+        </nav>
+
+    </div>
+
+    <!-- =====================================================================
+         OUDER-MENU MODAL (⚙️)
+         ===================================================================== -->
+    <div id="parent-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md max-h-[88dvh] overflow-y-auto p-5 shadow-2xl border-2 border-pink-200 space-y-4 animate-card-pop">
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-extrabold text-slate-800">⚙️ Ouder-menu</h2>
+                <button onclick="closeParentModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-600 btn-3d">✕</button>
+            </div>
+
+            <div id="parent-toast" class="hidden rounded-2xl px-3.5 py-2 text-xs font-extrabold text-center"></div>
+
+            <!-- Snelle Tamagotchi Testknop -->
+            <div class="bg-purple-50 rounded-2xl p-3.5 border border-purple-200 space-y-2">
+                <h3 class="text-sm font-extrabold text-purple-800">🐾 Tamagotchi Demo / Test</h3>
+                <p class="text-[11px] font-bold text-purple-600">Zet Buikje, Vachtje en Blijdschap even laag zodat je dochter direct kan voeren, kammen en spelen!</p>
+                <button onclick="testMakePetNeedy()" class="w-full py-2.5 bg-purple-500 hover:bg-purple-600 text-white font-extrabold text-xs sm:text-sm rounded-xl shadow-[0_3px_0_#7E22CE] btn-3d">
+                    🐾 Diertje hongerig/warrig maken (test)
+                </button>
+            </div>
+
+            <!-- Back-upcode kopiëren -->
+            <div class="bg-pink-50/70 rounded-2xl p-3.5 border border-pink-200 space-y-2">
+                <h3 class="text-sm font-extrabold text-pink-800">💾 Back-upcode (iPhone ↔ iPad)</h3>
+                <textarea id="backup-code-output" readonly rows="2" class="w-full text-[11px] font-mono bg-white border border-pink-200 rounded-xl p-2 text-slate-600 select-all"></textarea>
+                <button onclick="copyBackupCode()" class="w-full py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-sm rounded-xl shadow-[0_3px_0_#DB2777] btn-3d">
+                    📋 Kopieer back-upcode
+                </button>
+            </div>
+
+            <!-- Back-up herstellen (ook v2 codes!) -->
+            <div class="bg-emerald-50/70 rounded-2xl p-3.5 border border-emerald-200 space-y-2">
+                <h3 class="text-sm font-extrabold text-emerald-800">📥 Back-up herstellen (ook uit versie 2!)</h3>
+                <input id="backup-code-input" type="text" placeholder="Plak hier een back-upcode..." class="w-full text-xs font-mono bg-white border border-emerald-300 rounded-xl px-3 py-2.5 text-slate-700 select-text">
+                <button onclick="restoreBackupCode()" class="w-full py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm rounded-xl shadow-[0_3px_0_#059669] btn-3d">
+                    ✅ Herstel voortgang
+                </button>
+            </div>
+
+            <!-- Handmatig sterren instellen -->
+            <div class="bg-amber-50/70 rounded-2xl p-3.5 border border-amber-200 space-y-2">
+                <h3 class="text-sm font-extrabold text-amber-800">⭐ Sterren aanpassen (nu: <span id="parent-stars-count">60</span>)</h3>
+                <div class="flex gap-2">
+                    <input id="parent-stars-input" type="number" min="0" max="9999" class="flex-1 bg-white border-2 border-amber-300 rounded-xl px-3 py-2 text-sm font-extrabold text-slate-700 select-text">
+                    <button onclick="setExactStars()" class="px-4 py-2 bg-amber-400 text-amber-950 font-extrabold text-sm rounded-xl btn-3d">Zet</button>
+                    <button onclick="adjustStars(50)" class="px-3 py-2 bg-amber-500 text-white font-extrabold text-sm rounded-xl btn-3d">+50 ⭐</button>
+                </div>
+            </div>
+
+            <!-- Veilige Reset -->
+            <div class="bg-rose-50/70 rounded-2xl p-3 border border-rose-200 space-y-2">
+                <button id="btn-reset-step1" onclick="showResetConfirm()" class="w-full py-2 bg-white border-2 border-rose-300 text-rose-700 font-extrabold text-xs rounded-xl btn-3d">
+                    ⚠️ Reset alles naar beginstand
+                </button>
+                <div id="reset-confirm-box" class="hidden space-y-2">
+                    <p class="text-xs font-bold text-rose-700">Weet je het zeker? Alle sterren, diertjes, meubels en stickers worden gewist.</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="hideResetConfirm()" class="py-2 bg-slate-200 text-slate-700 font-extrabold text-xs rounded-xl btn-3d">Annuleer</button>
+                        <button onclick="confirmResetAll()" class="py-2 bg-rose-600 text-white font-extrabold text-xs rounded-xl btn-3d">Ja, wis alles</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT — BOEKJE 2, BOEKJE 1, TAMAGOTCHI, SVG AVATAR & STICKERS
+         ===================================================================== -->
+    <script>
+        /* ==========================================================================
+           1. BOEKJE 2 (NIEUW! DAG 20 T/M 27) — EENVOUDIG AAN TE VULLEN VOOR BOEKJE 3
+           ========================================================================== */
+        const BOEKJE_2 = [
+            {
+                id: 'dag20', emoji: '🌾', badge: 'klank ie', highlight: 'ie',
+                title: 'Dag 20 — Een dier in het riet',
+                color: 'from-emerald-400 to-teal-400', border: 'border-emerald-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['zie', 'die', 'dier', 'riet', 'piet', 'mier', 'tien', 'niet', 'riem', 'kies', 'knie', 'vies'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['ik zie een dier.', 'het dier zit in het riet.', 'piet ziet het dier niet.', 'daar zit een mier op mijn knie!', 'kijk, een riem in het riet.', 'is het dier vies?'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Piet en het dier', storyTitle: 'piet en het dier', items: ['piet rent naar het riet.', 'ik zie iets! roept piet.', 'er zit een dier in het riet.', 'is het een mier? nee, het is dik!', 'het dier is vies en nat.', 'piet roept: toe maar, dier!', 'het dier rent naar piet toe.', 'piet is niet meer sip. het is zijn dier!'] }
+                ]
+            },
+            {
+                id: 'dag21', emoji: '🐑', badge: 'letter l', highlight: 'l',
+                title: 'Dag 21 — De bel van Loes',
+                color: 'from-pink-400 to-rose-400', border: 'border-pink-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['loes', 'bel', 'bal', 'lam', 'laat', 'lees', 'loop', 'lief', 'lijn', 'lus', 'lek', 'lip'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['loes ziet een bal.', 'ik lees een dik boek.', 'het lam is heel lief.', 'ik loop aan een lijn.', 'daar is een bel aan het hek.', 'de bal is lek!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Het lam van Loes', storyTitle: 'het lam van loes', items: ['loes loopt naar het hek.', 'daar staat een lief lam.', 'het lam is heel blij.', 'loes doet een bel aan een lijn.', 'tik, tik, doet de bel.', 'het lam rent naar de bal.', 'boem! de bal is lek!', 'loes is niet boos. zij kust het lam.'] }
+                ]
+            },
+            {
+                id: 'dag22', emoji: '🌲', badge: 'letter o', highlight: 'o',
+                title: 'Dag 22 — Een pop in het bos',
+                color: 'from-amber-400 to-orange-400', border: 'border-amber-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['bos', 'pop', 'sok', 'kok', 'vos', 'pot', 'zon', 'mol', 'hok', 'rok', 'tol', 'kom'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['de zon is heet.', 'ik loop door het bos.', 'daar zit een vos op een tak.', 'mijn pop is in een rok.', 'een mol zit in een hol.', 'kom, ik kook in een pot!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: De pop in het bos', storyTitle: 'de pop in het bos', items: ['lot loopt in het bos.', 'de zon is heel heet.', 'lot ziet een hol bij een boom.', 'zit daar een mol? of een vos?', 'nee! daar zit een pop in een rok!', 'de pop is los en nat.', 'lot pakt de pop op.', 'kom maar mee, pop! ik doe hem in mijn tas.'] }
+                ]
+            },
+            {
+                id: 'dag23', emoji: '🪱', badge: 'letter w', highlight: 'w',
+                title: 'Dag 23 — Een wiel in het mos',
+                color: 'from-sky-400 to-blue-400', border: 'border-sky-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['wit', 'wiel', 'wol', 'waar', 'weer', 'week', 'wijn', 'warm', 'worm', 'wesp', 'woon', 'wat'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['wat is dat voor dier?', 'het lam is wit van wol.', 'ik woon bij het bos.', 'het weer is heel warm.', 'daar zit een worm in het mos.', 'kijk, een wiel van een kar!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Wim en de worm', storyTitle: 'wim en de worm', items: ['wim loopt met een kar in het bos.', 'het weer is warm en de zon is er.', 'oo nee! een wiel van de kar is los!', 'het wiel rolt heel ver.', 'waar is het wiel dan?', 'wim zoekt in het mos.', 'daar is het wiel! en er zit een worm op!', 'wim zet het wiel weer vast. wat een knap werk!'] }
+                ]
+            },
+            {
+                id: 'dag24', emoji: '🐷', badge: 'letter g', highlight: 'g',
+                title: 'Dag 24 — De big in het gras',
+                color: 'from-lime-400 to-green-400', border: 'border-lime-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['big', 'gras', 'gek', 'geel', 'goed', 'groot', 'mug', 'rug', 'weg', 'dag', 'oog', 'hoog'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['de big rent door het gras.', 'wat een groot dier is dat!', 'de zon is geel en hoog.', 'ik zag een mug op mijn rug.', 'dag big, ga maar weg!', 'wat doet die gekke big?'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Gekke big in het gras', storyTitle: 'gekke big in het gras', items: ['gert gaat naar het hok van de big.', 'maar het hok is leeg!', 'waar is de big? is hij weg?', 'gert kijkt hoog en laag.', 'daar ziet hij een rug in het gras.', 'de big eet een gele peer!', 'er zit een mug op het oog van de big.', 'hup big, kom maar mee! goed zo!'] }
+                ]
+            },
+            {
+                id: 'dag25', emoji: '🐭', badge: 'klank ui', highlight: 'ui',
+                title: 'Dag 25 — Een muis in huis',
+                color: 'from-purple-400 to-indigo-400', border: 'border-purple-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['huis', 'muis', 'tuin', 'uil', 'duim', 'buik', 'ruit', 'uit', 'trui', 'bruin', 'kruik', 'pruim'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['ik zie een muis in huis.', 'de uil zit hoog in de tuin.', 'mijn trui is heel bruin.', 'de muis eet een zoete pruim.', 'ik kijk door de ruit.', 'mijn buik doet pijn!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: De muis in de tuin', storyTitle: 'de muis in de tuin', items: ['daar zit een muis bij het huis.', 'de muis is bruin en heel vlug.', 'hij rent door de tuin naar een pruim.', 'kijk! daar zit een uil hoog op het dak.', 'de uil ziet de muis in het gras.', 'vlug muis, duik in het luik!', 'de muis zit goed in huis.', 'de uil vliegt weg. dag uil!'] }
+                ]
+            },
+            {
+                id: 'dag26', emoji: '🕊️', badge: 'letter f', highlight: 'f',
+                title: 'Dag 26 — Feest voor de duif',
+                color: 'from-fuchsia-400 to-pink-500', border: 'border-fuchsia-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['feest', 'fijn', 'fles', 'fris', 'duif', 'lief', 'boef', 'raaf', 'vijf', 'lijf', 'tof', 'staf'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['wat een fijn feest is dit!', 'de duif is heel lief.', 'ik neem een fles fris mee.', 'daar zit een raaf op het hek.', 'ik heb vijf keer koek!', 'die poes is een boef!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Feest in de tuin', storyTitle: 'feest in de tuin', items: ['fien geeft een feest in de tuin.', 'er is een fles fris en zoete koek.', 'fien telt: een, twee, drie, vier, vijf!', 'maar waar is de koek van fien?', 'kijk! een raaf pikt de koek weg!', 'hee raaf! wat een boef!', 'een lieve duif ziet dat en helpt fien.', 'nu is het weer een fijn feest!'] }
+                ]
+            },
+            {
+                id: 'dag27', emoji: '🍲', badge: 'klank eu', highlight: 'eu',
+                title: 'Dag 27 — De reus bij de deur',
+                color: 'from-cyan-400 to-teal-400', border: 'border-cyan-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: '1. Woordjes', items: ['reus', 'neus', 'deur', 'geur', 'kleur', 'leuk', 'beuk', 'deuk', 'heus', 'keus', 'fleur', 'sleur'] },
+                    { id: 'z', icon: '💬', label: '2. Zinnetjes', items: ['daar staat een reus bij de deur!', 'wat een fijne geur van soep.', 'fleur heeft een leuke trui.', 'de reus heeft een grote neus.', 'het boek heeft een leuke kleur.', 'er zit een deuk in de pan!'] },
+                    { id: 'v', icon: '📖', label: '3. Verhaal: Fleur en de lieve reus', storyTitle: 'fleur en de lieve reus', items: ['fleur ruikt een fijne geur bij de deur.', 'zij doet de deur op een kier.', 'oo! daar staat een reus bij de beuk!', 'de reus heeft een grote, rode neus.', 'is de reus boos? nee, heus niet!', 'hij heeft een pan met soep en koek.', 'wat een leuke reus! roept fleur.', 'kom maar in huis, reus!'] }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           2. BOEKJE 1 (COMPACTE HERHALING DAG 9 T/M 19)
+           ========================================================================== */
+        const BOEKJE_1 = [
+            {
+                id: 'dag9', emoji: '🐈', badge: 'herhaling', highlight: 'oe',
+                title: 'Dag 9 — Poes Soes',
+                color: 'from-orange-300 to-amber-400', border: 'border-orange-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['poes', 'doos', 'doek', 'boek', 'voer', 'zoet', 'boos', 'koek', 'roer', 'voet'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: Poes Soes', storyTitle: 'poes soes', items: ['ik maak een doos voor poes soes.', 'in de doos moet een doek.', 'in de doos moet ook voer.', 'poes soes zit vaak in de doos.', 'soes rent naar ... vers voer!'] }
+                ]
+            },
+            {
+                id: 'dag10', emoji: '🐓', badge: 'letter h', highlight: 'h',
+                title: 'Dag 10 — De letter h',
+                color: 'from-rose-300 to-pink-400', border: 'border-rose-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['haan', 'haas', 'hoek', 'hek', 'hoor', 'hoop', 'haar', 'hoes', 'haak', 'hip'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: Haan & Soep', storyTitle: 'haan & soep', items: ['dit is een haan.', 'de haan is een heer.', 'ik maak soep.', 'ik doe kip in de soep ... mmm!'] }
+                ]
+            },
+            {
+                id: 'dag12', emoji: '🍦', badge: 'letter ij', highlight: 'ij',
+                title: 'Dag 12 — De letter ij',
+                color: 'from-sky-300 to-blue-400', border: 'border-sky-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['rij', 'rijk', 'rijm', 'ijs', 'hijs', 'tijs', 'zij', 'pijn', 'dijk', 'bijt'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: Tijs & Noor', storyTitle: 'tijs & noor', items: ['tijs is rijk. kijk maar.', 'noor koopt een pet met een veer.', 'koen is een heer.', 'ik zoek hem in een boek.'] }
+                ]
+            },
+            {
+                id: 'dag15', emoji: '🚌', badge: 'letter u', highlight: 'u',
+                title: 'Dag 15 — De letter u',
+                color: 'from-yellow-300 to-orange-400', border: 'border-yellow-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['uk', 'hut', 'buk', 'bus', 'put', 'hup', 'zus', 'dus', 'dun', 'mus'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: Puk in de bus', storyTitle: 'puk in de bus', items: ['mijn zus heet puk.', 'zij zit in de bus.', 'toon vaart met een boot naar zee.', 'en neemt zoon tim mee.'] }
+                ]
+            },
+            {
+                id: 'dag17', emoji: '🎒', badge: 'letter a', highlight: 'a',
+                title: 'Dag 17 — De letter a',
+                color: 'from-rose-400 to-pink-400', border: 'border-rose-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['mat', 'tak', 'tas', 'das', 'nat', 'rat', 'ram', 'hap', 'map', 'pas'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: De rat & de pup', storyTitle: 'de rat & de pup', items: ['de rat van an is tam.', 'de rat zit bij de tas.', 'ik hoor een pup.', 'de pup is in een doos.'] }
+                ]
+            },
+            {
+                id: 'dag18', emoji: '🍐', badge: 'herhaling', highlight: 'a',
+                title: 'Dag 18 — Koek met peer?',
+                color: 'from-lime-300 to-emerald-400', border: 'border-lime-200',
+                rounds: [
+                    { id: 'w', icon: '🔤', label: 'Woordjes', items: ['has', 'das', 'rijp', 'pan', 'pak', 'dak', 'troep', 'peer', 'bes', 'pit'] },
+                    { id: 'v', icon: '📖', label: 'Verhaal: Koek met peer?', storyTitle: 'koek met peer?', items: ['bij has koop ik een peer.', 'de peer is rijp.', 'zij maakt een koek in een pan.', 'een koek met peer is zoet.'] }
+                ]
+            },
+            {
+                id: 'dag19', emoji: '🐶', badge: 'herhaling', highlight: 'a',
+                title: 'Dag 19 — Een pup',
+                color: 'from-fuchsia-300 to-purple-400', border: 'border-fuchsia-200',
+                rounds: [
+                    { id: 'v', icon: '📖', label: 'Verhaal: Een pup', storyTitle: 'een pup', items: ['daar is mijn pup. hij heet kat.', 'een kat is een poes. dit is een pup.', 'kat! daar is hij!', 'pak hem maar. neem hem maar mee naar de hut.', 'oo! kat is nat.'] }
+                ]
+            }
+        ];
+
+        /* ==========================================================================
+           3. TAMAGOTCHI CATALOGUS (DIERTJES, SNACKS, HOK-INRICHTING)
+           ========================================================================== */
+        const PET_SPECIES = [
+            { id: 'kitten', defaultName: 'Minoes', label: 'Kitten', emoji: '🐱', price: 0 },
+            { id: 'puppy', defaultName: 'Bello', label: 'Puppy', emoji: '🐶', price: 45 },
+            { id: 'bunny', defaultName: 'Pluis', label: 'Konijntje', emoji: '🐰', price: 45 },
+            { id: 'hamster', defaultName: 'Bolletje', label: 'Hamster', emoji: '🐹', price: 55 },
+            { id: 'owl', defaultName: 'Oehoe', label: 'Uiltje', emoji: '🦉', price: 65 },
+            { id: 'unicorn', defaultName: 'Sterre', label: 'Eenhoorn', emoji: '🦄', price: 95 }
+        ];
+
+        const SNACKS = [
+            { id: 'wortel', name: 'Wortel', emoji: '🥕', price: 10, hunger: 20, xp: 5 },
+            { id: 'brokjes', name: 'Brokjes', emoji: '🥣', price: 10, hunger: 22, xp: 5 },
+            { id: 'appel', name: 'Appel', emoji: '🍎', price: 15, hunger: 28, xp: 7 },
+            { id: 'aardbei', name: 'Aardbei', emoji: '🍓', price: 20, hunger: 35, xp: 10 },
+            { id: 'koekje', name: 'Visje / Koekje', emoji: '🍪', price: 25, hunger: 42, xp: 12 },
+            { id: 'cupcake', name: 'Regenboog-Cupcake', emoji: '🧁', price: 35, hunger: 60, xp: 18 },
+            { id: 'taart', name: 'Sterrentaart', emoji: '🎂', price: 50, hunger: 100, xp: 28 }
+        ];
+
+        const ROOM_ITEMS = {
+            bg: [
+                { id: 'schuur', name: 'Gezellige Schuur', emoji: '🏡', price: 0 },
+                { id: 'tuin', name: 'Sprookjestuin', emoji: '🌸', price: 40 },
+                { id: 'sterren', name: 'Sterrenkamer', emoji: '🌙', price: 50 },
+                { id: 'chalet', name: 'Winterchalet', emoji: '❄️', price: 60 },
+                { id: 'snoep', name: 'Snoepjeskamer', emoji: '🍭', price: 70 }
+            ],
+            bed: [
+                { id: 'stro', name: 'Stro-mandje', emoji: '🧺', price: 0 },
+                { id: 'prinses', name: 'Roze Prinsessenmand', emoji: '🎀', price: 35 },
+                { id: 'wolk', name: 'Wolkenbedje', emoji: '☁️', price: 45 },
+                { id: 'tipi', name: 'Tipi-tentje', emoji: '⛺', price: 60 }
+            ],
+            bowl: [
+                { id: 'blauw', name: 'Blauw bakje', emoji: '🥣', price: 0 },
+                { id: 'bloem', name: 'Bloemenbakje', emoji: '🌼', price: 25 },
+                { id: 'goud', name: 'Gouden kroonbakje', emoji: '👑', price: 45 }
+            ],
+            toy: [
+                { id: 'none', name: 'Geen speeltje', emoji: '✨', price: 0 },
+                { id: 'krabpaal', name: 'Krabpaal', emoji: '🧶', price: 30 },
+                { id: 'beer', name: 'Knuffelbeer', emoji: '🧸', price: 35 },
+                { id: 'glijbaan', name: 'Regenboog-glijbaan', emoji: '🌈', price: 55 },
+                { id: 'muziek', name: 'Muziekdoosje', emoji: '🎵', price: 45 }
+            ],
+            deco: [
+                { id: 'none', name: 'Geen versiering', emoji: '✨', price: 0 },
+                { id: 'vlaggetjes', name: 'Vlaggetjes', emoji: '🎏', price: 25 },
+                { id: 'plant', name: 'Plantje', emoji: '🪴', price: 25 },
+                { id: 'maan', name: 'Maan-nachtlampje', emoji: '🌙', price: 35 },
+                { id: 'bloemen', name: 'Bloemenslinger', emoji: '🌺', price: 40 }
+            ]
+        };
+
+        /* ==========================================================================
+           4. POPPETJE, BOETIEK, THEMA'S & STICKERS (SET 2 + SET 1)
+           ========================================================================== */
+        const SKIN_TONES = [
+            { id: 'light', color: '#FDE2CC', shade: '#F5C4A1' },
+            { id: 'peach', color: '#F7CCA6', shade: '#E8B082' },
+            { id: 'tan', color: '#C68B59', shade: '#A66E3E' },
+            { id: 'deep', color: '#7D4E32', shade: '#5E3821' }
+        ];
+        const EYE_COLORS = [
+            { id: 'blue', name: 'Blauw', color: '#2563EB' },
+            { id: 'brown', name: 'Bruin', color: '#6B4226' },
+            { id: 'green', name: 'Groen', color: '#16A34A' },
+            { id: 'purple', name: 'Paars', color: '#9333EA' }
+        ];
+        const HAIRSTYLES = [
+            { id: 'pigtails', name: 'Staartjes' },
+            { id: 'braids', name: 'Vlechtjes' },
+            { id: 'long', name: 'Los lang' },
+            { id: 'bun', name: 'Knotje' }
+        ];
+        const HAIR_COLORS = [
+            { id: 'blonde', name: 'Blond', main: '#F6C95E', dark: '#D9A332' },
+            { id: 'lightbrown', name: 'Lichtbruin', main: '#B07645', dark: '#8A562B' },
+            { id: 'darkbrown', name: 'Donkerbruin', main: '#5C3824', dark: '#3E2415' },
+            { id: 'copper', name: 'Rood', main: '#D95D39', dark: '#B04223' },
+            { id: 'pink', name: 'Roze', main: '#F472B6', dark: '#DB2777' }
+        ];
+        const OUTFITS = [
+            { id: 'zomer', name: 'Zomerjurkje', emoji: '👗', price: 0 },
+            { id: 'regenboog', name: 'Regenboogtrui', emoji: '🌈', price: 30 },
+            { id: 'skipak', name: 'Roze Skipak', emoji: '🎿', price: 50 },
+            { id: 'prinses', name: 'Prinsessenjurk', emoji: '👑', price: 60 },
+            { id: 'zeemeermin', name: 'Zeemeermin-jurk', emoji: '🧜‍♀️', price: 65 },
+            { id: 'sterren', name: 'Sterrenjurk', emoji: '🌟', price: 75 }
+        ];
+        const ACCESSORIES = [
+            { id: 'head_strik', slot: 'head', name: 'Roze Strik', emoji: '🎀', price: 20 },
+            { id: 'ear_heart', slot: 'earrings', name: 'Hartjes-oorbellen', emoji: '💕', price: 25 },
+            { id: 'neck_pearl', slot: 'necklace', name: 'Parelketting', emoji: '📿', price: 30 },
+            { id: 'head_bril', slot: 'head', name: 'Zonnebril', emoji: '🕶️', price: 30 },
+            { id: 'head_skibril', slot: 'head', name: 'Skibril', emoji: '🥽', price: 35 },
+            { id: 'head_tiara', slot: 'head', name: 'Gouden Tiara', emoji: '👑', price: 45 },
+            { id: 'hand_staf', slot: 'hand', name: 'Toverstafje', emoji: '🪄', price: 40 },
+            { id: 'hand_beer', slot: 'hand', name: 'Knuffelbeer', emoji: '🧸', price: 40 },
+            { id: 'wings_fee', slot: 'wings', name: 'Feeënvleugels', emoji: '🧚', price: 55 },
+            { id: 'wings_vlinder', slot: 'wings', name: 'Vlindervleugels', emoji: '🦋', price: 65 }
+        ];
+        const THEMES = [
+            { id: 'lucht', name: 'Zonnige Lucht', emoji: '☀️', price: 0, preview: 'from-yellow-100 via-emerald-100 to-sky-100', particles: ['☀️', '🌸', '🦋', '☁️'] },
+            { id: 'eenhoorn', name: 'Roze Eenhoorn-Wolk', emoji: '🦄', price: 45, preview: 'from-pink-200 via-purple-200 to-indigo-100', particles: ['☁️', '✨', '🦄', '💖'] },
+            { id: 'regenboog', name: 'Regenboog-Kasteel', emoji: '🌈', price: 60, preview: 'from-rose-200 via-amber-100 to-sky-200', particles: ['🌈', '⭐', '🏰', '🎈'] },
+            { id: 'zeemeermin', name: 'Zeemeerminnen-Zee', emoji: '🧜‍♀️', price: 70, preview: 'from-teal-200 via-cyan-200 to-sky-200', particles: ['🫧', '🐚', '🐠', '🧜‍♀️'] },
+            { id: 'toverbos', name: 'Toverbos', emoji: '🧚‍♀️', price: 75, preview: 'from-emerald-200 via-teal-100 to-amber-200', particles: ['✨', '🧚‍♀️', '🍄', '🍀'] },
+            { id: 'sneeuw', name: 'Sneeuwprinses-Berg', emoji: '❄️', price: 65, preview: 'from-sky-200 via-blue-100 to-slate-100', particles: ['❄️', '⛄', '✨', '🏔️'] }
+        ];
+
+        const STICKERS_SET_2 = [
+            '🦄', '🧚‍♀️', '🧜‍♀️', '👑', '🦋', '🌈', '🧁', '🍭', '🍓', '🎀',
+            '💎', '🔮', '🦢', '🦩', '🐾', '🧸', '🎈', '🎠', '🏰', '🌸',
+            '🌺', '🌻', '🌙', '⭐', '🎵', '🎨', '🎁', '🍩', '🍦', '🫧'
+        ];
+        const STICKERS_SET_1 = [
+            '🐱', '🐶', '🐰', '🐻', '🐄', '🐦', '🐓', '🦊', '🐼', '🐝',
+            '🐞', '🐬', '🦉', '🦌', '☀️', '❄️', '⛄', '⛷️', '🍐', '🍪'
+        ];
+
+        /* ==========================================================================
+           5. STATE & REAL-TIME TAMAGOTCHI DECAY (100% OFFLINE LOCALSTORAGE)
+           ========================================================================== */
+        const STORAGE_KEY = 'leesavontuur_v3_state';
+
+        function getDefaultSave() {
+            return {
+                stars: 60,
+                totalWordsRead: 0,
+                completedRounds: [],
+                activeTheme: 'lucht',
+                unlockedThemes: ['lucht'],
+                lastDailyGiftDate: '',
+                lastDailyMissionDate: '',
+                soundOn: true,
+                kleurhulpOn: true,
+                // Tamagotchi Pet
+                pet: {
+                    species: 'kitten',
+                    name: 'Minoes',
+                    ownedSpecies: ['kitten'],
+                    hunger: 80,
+                    clean: 80,
+                    happy: 85,
+                    xp: 10,
+                    lastTick: Date.now(),
+                    pantry: { wortel: 1, aardbei: 1 },
+                    room: { bg: 'schuur', bed: 'stro', bowl: 'blauw', toy: 'none', deco: 'none' },
+                    ownedRoom: { bg: ['schuur'], bed: ['stro'], bowl: ['blauw'], toy: ['none'], deco: ['none'] }
+                },
+                // Dress-up Doll
+                avatar: {
+                    name: 'Sterre',
+                    skin: 'light',
+                    eyeColor: 'blue',
+                    hairstyle: 'pigtails',
+                    hairColor: 'blonde',
+                    outfit: 'zomer',
+                    head: null,
+                    necklace: null,
+                    earrings: null,
+                    wings: null,
+                    hand: null
+                },
+                ownedOutfits: ['zomer'],
+                ownedAccessories: [],
+                // Stickers
+                unlockedStickers: ['🦄', '🌈', '👑'],
+                stickerScenes: { weide: [], kasteel: [], snoep: [], sneeuw: [] },
+                currentScene: 'weide'
+            };
+        }
+
+        let save = getDefaultSave();
+
+        let ui = {
+            screen: 'home',
+            book: 2,
+            petMode: 'feed',
+            groomTool: 'comb', // 'comb' | 'sponge'
+            roomSubCat: 'bg',
+            avatarTab: 'looks',
+            stickerTraySet: 2,
+            day: null,
+            round: null,
+            roundKey: null,
+            queue: [],
+            totalCards: 0,
+            completedCards: 0,
+            combo: 0,
+            chestTaps: 0,
+            selectedStickerId: null,
+            groomSpots: [],
+            playGameActive: false,
+            playGameScore: 0
+        };
+
+        function loadSave() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) {
+                    save = getDefaultSave();
+                    persistSave();
+                    return;
+                }
+                const p = JSON.parse(raw);
+                const d = getDefaultSave();
+                save = {
+                    ...d,
+                    ...p,
+                    pet: {
+                        ...d.pet,
+                        ...(p.pet || {}),
+                        pantry: { ...d.pet.pantry, ...((p.pet && p.pet.pantry) || {}) },
+                        room: { ...d.pet.room, ...((p.pet && p.pet.room) || {}) },
+                        ownedRoom: { ...d.pet.ownedRoom, ...((p.pet && p.pet.ownedRoom) || {}) }
+                    },
+                    avatar: { ...d.avatar, ...(p.avatar || {}) },
+                    stickerScenes: { ...d.stickerScenes, ...(p.stickerScenes || {}) }
+                };
+                applyPetDecay();
+            } catch (e) {
+                save = getDefaultSave();
+            }
+        }
+
+        function persistSave() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(save));
+            } catch (e) {}
+            updateGlobalUI();
+        }
+
+        // Kindvriendelijke real-time decay: daalt rustig over 24 uur, bodem op 15% (gaat NOOIT dood!)
+        function applyPetDecay() {
+            const now = Date.now();
+            const last = save.pet.lastTick || now;
+            const hoursPassed = Math.max(0, (now - last) / (1000 * 60 * 60));
+            if (hoursPassed >= 0.05) {
+                save.pet.hunger = Math.max(15, Math.round(save.pet.hunger - hoursPassed * 3.5));
+                save.pet.clean = Math.max(15, Math.round(save.pet.clean - hoursPassed * 2.5));
+                save.pet.happy = Math.max(15, Math.round(save.pet.happy - hoursPassed * 2.5));
+                save.pet.lastTick = now;
+                persistSave();
+            }
+        }
+
+        function getPetLevelInfo(xp) {
+            if (xp >= 300) return { lv: 4, title: 'Gouden Sterrendier', pct: 100, isGolden: true };
+            if (xp >= 150) return { lv: 3, title: 'Supervriend', pct: Math.round(((xp - 150) / 150) * 100), isGolden: false };
+            if (xp >= 50) return { lv: 2, title: 'Blij Maatje', pct: Math.round(((xp - 50) / 100) * 100), isGolden: false };
+            return { lv: 1, title: 'Baby', pct: Math.round((xp / 50) * 100), isGolden: false };
+        }
+
+        function addStars(amount) {
+            save.stars += amount;
+            persistSave();
+            const pill = document.getElementById('header-stars-pill');
+            pill.classList.remove('star-pop');
+            void pill.offsetWidth;
+            pill.classList.add('star-pop');
+        }
+
+        /* ==========================================================================
+           6. AUDIO & CONFETTI
+           ========================================================================== */
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (AC) audioCtx = new AC();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            return audioCtx;
+        }
+
+        function playTone(freq, start, dur, type = 'sine', vol = 0.12) {
+            const ctx = getAudioCtx();
+            if (!ctx || !save.soundOn) return;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(vol, start);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + dur);
+        }
+
+        function playGoodSound() {
+            const ctx = getAudioCtx(); if (!ctx || !save.soundOn) return;
+            const t = ctx.currentTime;
+            playTone(523.25, t, 0.1, 'triangle', 0.13);
+            playTone(659.25, t + 0.06, 0.1, 'triangle', 0.13);
+            playTone(783.99, t + 0.12, 0.18, 'sine', 0.14);
+        }
+        function playSparkleSound() {
+            const ctx = getAudioCtx(); if (!ctx || !save.soundOn) return;
+            const t = ctx.currentTime;
+            playTone(659.25, t, 0.09, 'sine', 0.09);
+            playTone(880.0, t + 0.07, 0.14, 'sine', 0.09);
+        }
+        function playMunchSound() {
+            const ctx = getAudioCtx(); if (!ctx || !save.soundOn) return;
+            const t = ctx.currentTime;
+            playTone(320, t, 0.07, 'square', 0.06);
+            playTone(420, t + 0.1, 0.07, 'square', 0.06);
+            playTone(520, t + 0.2, 0.1, 'triangle', 0.09);
+        }
+        function playFanfareSound() {
+            const ctx = getAudioCtx(); if (!ctx || !save.soundOn) return;
+            const t = ctx.currentTime;
+            [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5].forEach((f, i) => {
+                playTone(f, t + [0, 0.09, 0.18, 0.27, 0.4, 0.52][i], i === 5 ? 0.4 : 0.14, 'triangle', 0.15);
+            });
+        }
+
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas.getContext('2d');
+        let confettiParticles = [], confettiAnimId = null;
+
+        function resizeConfetti() { confettiCanvas.width = window.innerWidth; confettiCanvas.height = window.innerHeight; }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function spawnConfetti(count = 26) {
+            const colors = ['#EC4899', '#A855F7', '#F59E0B', '#10B981', '#38BDF8', '#F43F5E'];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth * (0.2 + Math.random() * 0.6),
+                    y: window.innerHeight * 0.44,
+                    vx: (Math.random() - 0.5) * 11,
+                    vy: -Math.random() * 11 - 4,
+                    size: Math.random() * 7 + 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    rot: Math.random() * 360,
+                    vRot: (Math.random() - 0.5) * 14,
+                    life: 1
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+        function animateConfetti() {
+            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiParticles.forEach(p => {
+                p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vRot; p.life -= 0.014;
+                confettiCtx.save();
+                confettiCtx.translate(p.x, p.y);
+                confettiCtx.rotate((p.rot * Math.PI) / 180);
+                confettiCtx.globalAlpha = Math.max(0, p.life);
+                confettiCtx.fillStyle = p.color;
+                confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                confettiCtx.restore();
+            });
+            confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 20);
+            if (confettiParticles.length > 0) confettiAnimId = requestAnimationFrame(animateConfetti);
+            else confettiAnimId = null;
+        }
+
+        /* ==========================================================================
+           7. SVG PET ROOM & 6 CUTE SVG PETS
+           ========================================================================== */
+        function renderPetRoomSVG() {
+            const r = save.pet.room;
+            let wall = '#FEF3C7', floor = '#FDE68A', windowDeco = '';
+            if (r.bg === 'tuin') { wall = '#DCFCE7'; floor = '#86EFAC'; windowDeco = `<text x="50" y="55" font-size="34">🌸</text><text x="340" y="55" font-size="34">🦋</text>`; }
+            else if (r.bg === 'sterren') { wall = '#312E81'; floor = '#4338CA'; windowDeco = `<text x="55" y="55" font-size="28">⭐</text><text x="330" y="50" font-size="30">🌙</text><text x="200" y="42" font-size="20">✨</text>`; }
+            else if (r.bg === 'chalet') { wall = '#E0F2FE'; floor = '#BAE6FD'; windowDeco = `<text x="55" y="55" font-size="30">❄️</text><text x="335" y="55" font-size="32">🏔️</text>`; }
+            else if (r.bg === 'snoep') { wall = '#FCE7F3'; floor = '#FBCFE8'; windowDeco = `<text x="50" y="55" font-size="32">🍭</text><text x="340" y="55" font-size="30">🧁</text>`; }
+            else { windowDeco = `<rect x="45" y="28" width="60" height="52" rx="10" fill="#BAE6FD" stroke="#FFF" stroke-width="5"/><line x1="75" y1="28" x2="75" y2="80" stroke="#FFF" stroke-width="3"/><line x1="45" y1="54" x2="105" y2="54" stroke="#FFF" stroke-width="3"/>`; }
+
+            // Bed links
+            let bedSvg = `<ellipse cx="75" cy="182" rx="46" ry="20" fill="#D97706" stroke="#B45309" stroke-width="3"/><ellipse cx="75" cy="176" rx="36" ry="12" fill="#FDE68A"/>`;
+            if (r.bed === 'prinses') bedSvg = `<ellipse cx="75" cy="182" rx="48" ry="22" fill="#EC4899" stroke="#DB2777" stroke-width="3"/><ellipse cx="75" cy="175" rx="36" ry="13" fill="#FBCFE8"/><text x="75" y="164" font-size="22" text-anchor="middle">🎀</text>`;
+            else if (r.bed === 'wolk') bedSvg = `<g fill="#FFF" stroke="#CBD5E1" stroke-width="2"><circle cx="52" cy="178" r="18"/><circle cx="75" cy="172" r="22"/><circle cx="98" cy="178" r="18"/></g>`;
+            else if (r.bed === 'tipi') bedSvg = `<polygon points="75,112 32,194 118,194" fill="#F472B6" stroke="#DB2777" stroke-width="3"/><polygon points="75,146 58,194 92,194" fill="#FDF2F8"/>`;
+
+            // Voerbakje rechts
+            let bowlSvg = `<path d="M295 186 L303 168 L345 168 L353 186 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="2.5"/><ellipse cx="324" cy="168" rx="21" ry="6" fill="#92400E"/>`;
+            if (r.bowl === 'bloem') bowlSvg = `<path d="M295 186 L303 168 L345 168 L353 186 Z" fill="#F472B6" stroke="#DB2777" stroke-width="2.5"/><text x="324" y="183" font-size="14" text-anchor="middle">🌼</text>`;
+            else if (r.bowl === 'goud') bowlSvg = `<path d="M295 186 L303 168 L345 168 L353 186 Z" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/><text x="324" y="183" font-size="14" text-anchor="middle">👑</text>`;
+
+            // Speeltje rechtsachter
+            let toySvg = '';
+            if (r.toy === 'krabpaal') toySvg = `<rect x="330" y="96" width="14" height="62" rx="4" fill="#D97706"/><rect x="312" y="92" width="50" height="10" rx="5" fill="#F472B6"/><text x="320" y="128" font-size="20">🧶</text>`;
+            else if (r.toy === 'beer') toySvg = `<text x="338" y="148" font-size="40" text-anchor="middle">🧸</text>`;
+            else if (r.toy === 'glijbaan') toySvg = `<text x="335" y="146" font-size="44" text-anchor="middle">🌈</text>`;
+            else if (r.toy === 'muziek') toySvg = `<text x="338" y="148" font-size="36" text-anchor="middle">🎵</text>`;
+
+            // Decoratie boven
+            let decoSvg = '';
+            if (r.deco === 'vlaggetjes') decoSvg = `<path d="M0 16 Q200 44 400 16" stroke="#EC4899" stroke-width="3" fill="none"/><text x="80" y="34" font-size="20">🔺</text><text x="160" y="42" font-size="20">💛</text><text x="240" y="42" font-size="20">🩵</text><text x="320" y="34" font-size="20">💜</text>`;
+            else if (r.deco === 'plant') decoSvg = `<text x="36" y="142" font-size="42">🪴</text>`;
+            else if (r.deco === 'maan') decoSvg = `<text x="352" y="48" font-size="36">🌙</text>`;
+            else if (r.deco === 'bloemen') decoSvg = `<text x="20" y="34" font-size="24">🌺🌸🌼🌷🌺🌸🌼🌷🌺🌸🌼</text>`;
+
+            return `
+                <svg viewBox="0 0 400 220" preserveAspectRatio="none" class="w-full h-full">
+                    <rect width="400" height="145" fill="${wall}"/>
+                    <rect y="145" width="400" height="75" fill="${floor}"/>
+                    <line x1="0" y1="145" x2="400" y2="145" stroke="#FFF" stroke-width="4" opacity="0.7"/>
+                    ${windowDeco}
+                    ${decoSvg}
+                    ${toySvg}
+                    ${bedSvg}
+                    ${bowlSvg}
+                </svg>`;
+        }
+
+        function renderPetSVG(speciesId, isGolden = false, isMessy = false) {
+            const halo = isGolden ? `<text x="60" y="16" font-size="20" text-anchor="middle">👑</text><circle cx="60" cy="64" r="48" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="6 5" opacity="0.7"/>` : '';
+            const messy = isMessy ? `<text x="32" y="44" font-size="15">💨</text><text x="88" y="82" font-size="14">🍂</text>` : '';
+
+            let body = '';
+            if (speciesId === 'kitten') {
+                body = `
+                    <path d="M36 46 L42 22 L56 38 Z" fill="#FB923C"/><path d="M84 46 L78 22 L64 38 Z" fill="#FB923C"/>
+                    <path d="M84 94 Q108 84 98 64" stroke="#EA580C" stroke-width="8" stroke-linecap="round" fill="none"/>
+                    <ellipse cx="60" cy="88" rx="27" ry="21" fill="#FB923C"/>
+                    <circle cx="60" cy="58" r="24" fill="#FB923C"/>
+                    <circle cx="51" cy="56" r="4.2" fill="#1E293B"/><circle cx="69" cy="56" r="4.2" fill="#1E293B"/>
+                    <circle cx="52.5" cy="54.5" r="1.5" fill="#FFF"/><circle cx="70.5" cy="54.5" r="1.5" fill="#FFF"/>
+                    <polygon points="57,62 63,62 60,66" fill="#F43F5E"/>
+                    <path d="M53 69 Q60 74 67 69" stroke="#7C2D12" stroke-width="2.2" fill="none"/>`;
+            } else if (speciesId === 'puppy') {
+                body = `
+                    <ellipse cx="34" cy="62" rx="11" ry="20" transform="rotate(14 34 62)" fill="#92400E"/>
+                    <ellipse cx="86" cy="62" rx="11" ry="20" transform="rotate(-14 86 62)" fill="#92400E"/>
+                    <ellipse cx="60" cy="88" rx="27" ry="21" fill="#D97706"/>
+                    <circle cx="60" cy="58" r="24" fill="#F59E0B"/>
+                    <ellipse cx="60" cy="66" rx="12" ry="9" fill="#FEF3C7"/>
+                    <circle cx="51" cy="54" r="4.2" fill="#1E293B"/><circle cx="69" cy="54" r="4.2" fill="#1E293B"/>
+                    <circle cx="52.5" cy="52.5" r="1.5" fill="#FFF"/><circle cx="70.5" cy="52.5" r="1.5" fill="#FFF"/>
+                    <ellipse cx="60" cy="63" rx="5" ry="3.5" fill="#1E293B"/>
+                    <ellipse cx="60" cy="72" rx="4" ry="5" fill="#FB7185"/>`;
+            } else if (speciesId === 'bunny') {
+                body = `
+                    <ellipse cx="44" cy="28" rx="10" ry="24" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <ellipse cx="44" cy="30" rx="5" ry="15" fill="#FBCFE8"/>
+                    <ellipse cx="76" cy="28" rx="10" ry="24" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <ellipse cx="76" cy="30" rx="5" ry="15" fill="#FBCFE8"/>
+                    <ellipse cx="60" cy="86" rx="28" ry="22" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <circle cx="60" cy="58" r="24" fill="#FFF" stroke="#E2E8F0" stroke-width="2"/>
+                    <circle cx="51" cy="56" r="4" fill="#1E293B"/><circle cx="69" cy="56" r="4" fill="#1E293B"/>
+                    <circle cx="52.5" cy="54.5" r="1.4" fill="#FFF"/><circle cx="70.5" cy="54.5" r="1.4" fill="#FFF"/>
+                    <ellipse cx="60" cy="63" rx="4" ry="2.5" fill="#F472B6"/>`;
+            } else if (speciesId === 'hamster') {
+                body = `
+                    <circle cx="40" cy="40" r="10" fill="#FBBF24"/><circle cx="80" cy="40" r="10" fill="#FBBF24"/>
+                    <circle cx="40" cy="40" r="5" fill="#FBCFE8"/><circle cx="80" cy="40" r="5" fill="#FBCFE8"/>
+                    <ellipse cx="60" cy="74" rx="34" ry="32" fill="#FBBF24"/>
+                    <ellipse cx="60" cy="84" rx="22" ry="18" fill="#FEF3C7"/>
+                    <circle cx="48" cy="60" r="4.2" fill="#1E293B"/><circle cx="72" cy="60" r="4.2" fill="#1E293B"/>
+                    <circle cx="49.5" cy="58.5" r="1.5" fill="#FFF"/><circle cx="73.5" cy="58.5" r="1.5" fill="#FFF"/>
+                    <circle cx="40" cy="68" r="6" fill="#FDA4AF" opacity="0.7"/><circle cx="80" cy="68" r="6" fill="#FDA4AF" opacity="0.7"/>
+                    <ellipse cx="60" cy="66" rx="3.5" ry="2.5" fill="#F43F5E"/>`;
+            } else if (speciesId === 'owl') {
+                body = `
+                    <ellipse cx="60" cy="72" rx="30" ry="34" fill="#8B5CF6"/>
+                    <ellipse cx="60" cy="82" rx="20" ry="20" fill="#EDE9FE"/>
+                    <circle cx="48" cy="54" r="11" fill="#FFF"/><circle cx="72" cy="54" r="11" fill="#FFF"/>
+                    <circle cx="48" cy="54" r="5" fill="#1E293B"/><circle cx="72" cy="54" r="5" fill="#1E293B"/>
+                    <circle cx="49.5" cy="52.5" r="1.8" fill="#FFF"/><circle cx="73.5" cy="52.5" r="1.8" fill="#FFF"/>
+                    <polygon points="55,62 65,62 60,70" fill="#F59E0B"/>`;
+            } else {
+                // Eenhoorn-veulen
+                body = `
+                    <polygon points="56,36 60,12 64,36" fill="#FDE047" stroke="#F59E0B" stroke-width="1.5"/>
+                    <path d="M40 44 L44 28 L52 38 Z" fill="#FFF"/><path d="M80 44 L76 28 L68 38 Z" fill="#FFF"/>
+                    <ellipse cx="60" cy="88" rx="26" ry="20" fill="#FFF" stroke="#FBCFE8" stroke-width="2"/>
+                    <circle cx="60" cy="58" r="24" fill="#FFF" stroke="#FBCFE8" stroke-width="2"/>
+                    <path d="M46 38 Q60 30 74 38" stroke="#EC4899" stroke-width="6" stroke-linecap="round" fill="none"/>
+                    <circle cx="51" cy="56" r="4" fill="#9333EA"/><circle cx="69" cy="56" r="4" fill="#9333EA"/>
+                    <circle cx="52.5" cy="54.5" r="1.5" fill="#FFF"/><circle cx="70.5" cy="54.5" r="1.5" fill="#FFF"/>
+                    <ellipse cx="60" cy="65" rx="10" ry="6" fill="#FBCFE8"/>`;
+            }
+
+            return `<svg viewBox="0 0 120 120" class="w-full h-full overflow-visible">${halo}${body}${messy}</svg>`;
+        }
+
+        /* ==========================================================================
+           8. SVG AANKLEEDPOPPETJE ENGINE
+           ========================================================================== */
+        function renderAvatarSVG(cfg, mood = 'normal') {
+            const skin = SKIN_TONES.find(s => s.id === cfg.skin) || SKIN_TONES[0];
+            const eye = EYE_COLORS.find(e => e.id === cfg.eyeColor) || EYE_COLORS[0];
+            const hair = HAIR_COLORS.find(h => h.id === cfg.hairColor) || HAIR_COLORS[0];
+
+            let wings = '';
+            if (cfg.wings === 'wings_fee') {
+                wings = `<g opacity="0.88"><path d="M110 175 C55 120, 20 155, 42 190 C55 210, 90 198, 110 185 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="2.5"/><path d="M130 175 C185 120, 220 155, 198 190 C185 210, 150 198, 130 185 Z" fill="#FBCFE8" stroke="#F472B6" stroke-width="2.5"/></g>`;
+            } else if (cfg.wings === 'wings_vlinder') {
+                wings = `<g><path d="M112 172 C48 105, 14 148, 38 192 C54 218, 92 202, 112 188 Z" fill="#FDE047" stroke="#EC4899" stroke-width="3"/><path d="M128 172 C192 105, 226 148, 202 192 C186 218, 148 202, 128 188 Z" fill="#FDE047" stroke="#EC4899" stroke-width="3"/></g>`;
+            }
+
+            let backHair = '';
+            if (cfg.hairstyle === 'long') backHair = `<path d="M68 96 C62 145, 58 188, 72 204 C92 210, 148 210, 168 204 C182 188, 178 145, 172 96 Z" fill="${hair.dark}"/>`;
+            else if (cfg.hairstyle === 'pigtails') backHair = `<ellipse cx="56" cy="116" rx="20" ry="38" transform="rotate(18 56 116)" fill="${hair.dark}"/><ellipse cx="184" cy="116" rx="20" ry="38" transform="rotate(-18 184 116)" fill="${hair.dark}"/><circle cx="72" cy="84" r="7" fill="#EC4899"/><circle cx="168" cy="84" r="7" fill="#EC4899"/>`;
+            else if (cfg.hairstyle === 'braids') backHair = `<g fill="${hair.dark}"><circle cx="68" cy="128" r="11"/><circle cx="64" cy="148" r="10"/><circle cx="62" cy="168" r="9"/><circle cx="172" cy="128" r="11"/><circle cx="176" cy="148" r="10"/><circle cx="178" cy="168" r="9"/></g>`;
+            else backHair = `<circle cx="120" cy="40" r="22" fill="${hair.main}" stroke="${hair.dark}" stroke-width="2.5"/>`;
+
+            let outfit = `<path d="M92 158 Q120 152 148 158 L154 228 Q120 236 86 228 Z" fill="#F472B6"/><text x="120" y="196" font-size="18" text-anchor="middle">🌸</text>`;
+            if (cfg.outfit === 'regenboog') outfit = `<path d="M92 158 Q120 152 148 158 L145 198 L95 198 Z" fill="#F472B6"/><rect x="94" y="168" width="52" height="7" fill="#FBBF24"/><rect x="94" y="175" width="52" height="7" fill="#34D399"/><rect x="95" y="182" width="50" height="7" fill="#60A5FA"/><path d="M94 196 L146 196 L156 230 Q120 236 84 230 Z" fill="#C084FC"/>`;
+            else if (cfg.outfit === 'prinses') outfit = `<path d="M96 158 Q120 154 144 158 L140 194 L100 194 Z" fill="#EC4899"/><path d="M100 194 L140 194 L168 244 Q120 256 72 244 Z" fill="#F9A8D4" stroke="#EC4899" stroke-width="2.5"/>`;
+            else if (cfg.outfit === 'zeemeermin') outfit = `<path d="M95 160 Q120 154 145 160 L142 196 L98 196 Z" fill="#2DD4BF"/><path d="M98 196 L142 196 L146 232 Q120 242 94 232 Z" fill="#14B8A6"/>`;
+            else if (cfg.outfit === 'skipak') outfit = `<path d="M92 158 Q120 152 148 158 L146 220 L94 220 Z" fill="#F472B6" stroke="#DB2777" stroke-width="2"/><text x="120" y="190" font-size="18" text-anchor="middle">❄️</text>`;
+            else if (cfg.outfit === 'sterren') outfit = `<path d="M95 158 Q120 153 145 158 L160 236 Q120 246 80 236 Z" fill="#3B82F6"/><text x="120" y="196" font-size="20" text-anchor="middle">⭐</text>`;
+
+            const eyes = mood === 'happy'
+                ? `<path d="M94 104 Q102 96 110 104" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M130 104 Q138 96 146 104" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round" fill="none"/>`
+                : `<circle cx="102" cy="105" r="7.5" fill="${eye.color}"/><circle cx="138" cy="105" r="7.5" fill="${eye.color}"/><circle cx="102" cy="105" r="4" fill="#1E293B"/><circle cx="138" cy="105" r="4" fill="#1E293B"/><circle cx="104.5" cy="102" r="2.5" fill="#FFF"/><circle cx="140.5" cy="102" r="2.5" fill="#FFF"/>`;
+
+            const mouth = mood === 'happy'
+                ? `<path d="M108 124 Q120 140 132 124 Z" fill="#F43F5E"/>`
+                : `<path d="M110 126 Q120 135 130 126" stroke="#BE123C" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+
+            let headAcc = '';
+            if (cfg.head === 'head_strik') headAcc = `<text x="120" y="68" font-size="28" text-anchor="middle">🎀</text>`;
+            else if (cfg.head === 'head_tiara') headAcc = `<text x="120" y="64" font-size="30" text-anchor="middle">👑</text>`;
+            else if (cfg.head === 'head_bril') headAcc = `<rect x="88" y="96" width="27" height="16" rx="6" fill="#1E293B" stroke="#F472B6" stroke-width="2.5"/><rect x="125" y="96" width="27" height="16" rx="6" fill="#1E293B" stroke="#F472B6" stroke-width="2.5"/>`;
+            else if (cfg.head === 'head_skibril') headAcc = `<rect x="84" y="64" width="72" height="20" rx="10" fill="#EC4899"/><rect x="90" y="67" width="26" height="14" rx="6" fill="#38BDF8"/><rect x="124" y="67" width="26" height="14" rx="6" fill="#38BDF8"/>`;
+
+            const neck = cfg.necklace === 'neck_pearl' ? `<g fill="#FFF" stroke="#CBD5E1"><circle cx="108" cy="159" r="3.2"/><circle cx="120" cy="164" r="3.5"/><circle cx="132" cy="159" r="3.2"/></g>` : '';
+            const ear = cfg.earrings === 'ear_heart' ? `<text x="72" y="122" font-size="11" text-anchor="middle">💕</text><text x="168" y="122" font-size="11" text-anchor="middle">💕</text>` : '';
+            const hand = cfg.hand === 'hand_staf' ? `<text x="184" y="182" font-size="28" text-anchor="middle">🪄</text>` : cfg.hand === 'hand_beer' ? `<text x="176" y="212" font-size="28" text-anchor="middle">🧸</text>` : '';
+
+            return `
+                <svg viewBox="0 0 240 280" class="w-full h-full overflow-visible">
+                    ${wings}${backHair}
+                    <rect x="100" y="218" width="14" height="36" rx="7" fill="${skin.color}"/>
+                    <rect x="126" y="218" width="14" height="36" rx="7" fill="${skin.color}"/>
+                    <ellipse cx="106" cy="256" rx="12" ry="7" fill="#EC4899"/><ellipse cx="134" cy="256" rx="12" ry="7" fill="#EC4899"/>
+                    <path d="M94 166 C76 176, 70 198, 78 206" stroke="${skin.color}" stroke-width="13" stroke-linecap="round" fill="none"/>
+                    <path d="M146 166 C164 176, 170 198, 162 206" stroke="${skin.color}" stroke-width="13" stroke-linecap="round" fill="none"/>
+                    <rect x="111" y="142" width="18" height="18" rx="6" fill="${skin.shade}"/>
+                    <circle cx="120" cy="104" r="45" fill="${skin.color}"/>
+                    <ellipse cx="90" cy="116" rx="7" ry="4" fill="#FDA4AF" opacity="0.65"/>
+                    <ellipse cx="150" cy="116" rx="7" ry="4" fill="#FDA4AF" opacity="0.65"/>
+                    ${eyes}${mouth}${ear}${outfit}${neck}
+                    <path d="M74 98 C74 62, 166 62, 166 98 C154 82, 138 78, 120 84 C102 78, 86 82, 74 98 Z" fill="${hair.main}"/>
+                    ${headAcc}${hand}
+                </svg>`;
+        }
+
+        /* ==========================================================================
+           9. GLOBALE UI, THEMA & NAVIGATIE
+           ========================================================================== */
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function applyTheme() {
+            const theme = THEMES.find(t => t.id === save.activeTheme) || THEMES[0];
+            document.body.className = `text-slate-800 theme-${theme.id}`;
+            const spots = [
+                { top: '9%', left: '5%', size: '22px', dur: '11s', delay: '0s' },
+                { top: '20%', right: '7%', size: '26px', dur: '14s', delay: '1.5s' },
+                { top: '50%', left: '4%', size: '20px', dur: '13s', delay: '3s' },
+                { top: '72%', right: '6%', size: '24px', dur: '10s', delay: '0.8s' }
+            ];
+            document.getElementById('ambient-layer').innerHTML = spots.map((p, i) =>
+                `<span class="ambient-particle" style="top:${p.top};${p.left ? 'left:' + p.left : 'right:' + p.right};font-size:${p.size};--dur:${p.dur};--delay:${p.delay};">${theme.particles[i % theme.particles.length]}</span>`
+            ).join('');
+        }
+
+        function updateGlobalUI() {
+            document.getElementById('header-stars').textContent = save.stars;
+            document.getElementById('sound-icon').textContent = save.soundOn ? '🔊' : '🔇';
+            document.getElementById('nav-sticker-badge').textContent = save.unlockedStickers.length;
+
+            const sp = PET_SPECIES.find(x => x.id === save.pet.species) || PET_SPECIES[0];
+            document.getElementById('header-pet-emoji').textContent = sp.emoji;
+
+            const needsCare = save.pet.hunger < 65 || save.pet.clean < 65 || save.pet.happy < 65;
+            document.getElementById('header-pet-alert').classList.toggle('hidden', !needsCare);
+            document.getElementById('nav-pet-alert').classList.toggle('hidden', !needsCare);
+
+            // Daily Gift & Mission
+            const today = getTodayStr();
+            const giftDone = save.lastDailyGiftDate === today;
+            const gBtn = document.getElementById('daily-gift-btn');
+            document.getElementById('daily-gift-icon').textContent = giftDone ? '✅' : '🎁';
+            document.getElementById('daily-gift-icon').classList.toggle('animate-gift', !giftDone);
+            document.getElementById('daily-gift-title').textContent = giftDone ? 'Cadeautje open!' : 'Dagelijks Cadeautje!';
+            document.getElementById('daily-gift-sub').textContent = giftDone ? 'Morgen weer 🎁' : 'Tik voor +15 ⭐';
+            gBtn.classList.toggle('opacity-75', giftDone);
+
+            const missionDone = save.lastDailyMissionDate === today;
+            document.getElementById('mission-title').textContent = missionDone ? 'Dagmissie gehaald! 🎉' : 'Dagmissie: Lees vandaag 1 rondje!';
+            document.getElementById('mission-sub').textContent = missionDone ? 'Je diertje heeft zijn traktatie gekregen! 🍓' : 'Beloning: Gratis traktatie 🍓 + 20 ⭐ voor je diertje!';
+            document.getElementById('mission-badge').textContent = missionDone ? '✅ Klaar' : '0 / 1';
+            document.getElementById('mission-badge').className = missionDone
+                ? 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 shrink-0'
+                : 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 border border-amber-300 shrink-0';
+        }
+
+        function claimDailyGift() {
+            if (save.lastDailyGiftDate === getTodayStr()) return;
+            save.lastDailyGiftDate = getTodayStr();
+            addStars(15);
+            playFanfareSound();
+            spawnConfetti(50);
+        }
+
+        function showScreen(id) {
+            ui.screen = id.replace('screen-', '');
+            ['screen-home', 'screen-day-menu', 'screen-play', 'screen-celebrate', 'screen-pet', 'screen-avatar', 'screen-stickers'].forEach(s => {
+                document.getElementById(s).classList.add('hidden');
+            });
+            document.getElementById(id).classList.remove('hidden');
+            const hideNav = (id === 'screen-play' || id === 'screen-celebrate');
+            document.getElementById('bottom-nav').classList.toggle('hidden', hideNav);
+            const showBack = (id === 'screen-day-menu' || id === 'screen-play' || id === 'screen-celebrate');
+            document.getElementById('header-back-btn').classList.toggle('hidden', !showBack);
+        }
+
+        function setHeaderTitle(emoji, text) {
+            document.getElementById('header-title-emoji').textContent = emoji;
+            document.getElementById('header-title').textContent = text;
+        }
+
+        function handleHeaderBack() {
+            if (ui.screen === 'play' || ui.screen === 'celebrate') {
+                if (ui.day && ui.day.rounds.length > 1) openDay(ui.day.id);
+                else openTab('home');
+            } else {
+                openTab('home');
+            }
+        }
+
+        function openTab(tab) {
+            applyPetDecay();
+            updateGlobalUI();
+            ['home', 'pet', 'avatar', 'stickers'].forEach(t => {
+                document.getElementById(`tab-${t}`).className = t === tab
+                    ? 'flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d bg-pink-100 text-pink-600 relative'
+                    : 'flex flex-col items-center justify-center py-1.5 rounded-2xl font-extrabold text-[11px] sm:text-xs transition btn-3d text-slate-500 relative';
+            });
+
+            if (tab === 'home') {
+                setHeaderTitle('✨', 'Leesavontuur');
+                renderDaysGrid();
+                showScreen('screen-home');
+            } else if (tab === 'pet') {
+                setHeaderTitle('🐾', save.pet.name || 'Mijn Diertje');
+                renderPetWorld();
+                showScreen('screen-pet');
+            } else if (tab === 'avatar') {
+                setHeaderTitle('👗', save.avatar.name || 'Poppetje');
+                renderAvatarStudio();
+                showScreen('screen-avatar');
+            } else if (tab === 'stickers') {
+                setHeaderTitle('🎨', 'Stickerboek');
+                renderStickerWorld();
+                showScreen('screen-stickers');
+            }
+        }
+
+        function toggleSound() {
+            save.soundOn = !save.soundOn;
+            persistSave();
+        }
+
+        /* ==========================================================================
+           10. LEZEN: BOEKJE 2 & BOEKJE 1 + LEESSCHERM + SCHATKIST
+           ========================================================================== */
+        function selectBook(num) {
+            ui.book = num;
+            document.getElementById('book-pill-2').className = num === 2
+                ? 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d bg-pink-500 text-white shadow'
+                : 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d text-slate-600 hover:bg-white/80';
+            document.getElementById('book-pill-1').className = num === 1
+                ? 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d bg-pink-500 text-white shadow'
+                : 'py-2 px-3 rounded-xl font-extrabold text-xs sm:text-sm btn-3d text-slate-600 hover:bg-white/80';
+            renderDaysGrid();
+        }
+
+        function renderDaysGrid() {
+            const list = ui.book === 2 ? BOEKJE_2 : BOEKJE_1;
+            document.getElementById('days-grid').innerHTML = list.map(d => {
+                const done = d.rounds.filter(r => save.completedRounds.includes(`${d.id}_${r.id}`)).length;
+                const pct = Math.round((done / d.rounds.length) * 100);
+                return `
+                    <button onclick="openDay('${d.id}')" class="text-left bg-white/95 hover:bg-white p-3.5 rounded-3xl shadow-sm border-2 ${d.border} flex items-center gap-3 btn-3d">
+                        <div class="w-12 h-12 shrink-0 rounded-2xl bg-gradient-to-br ${d.color} flex items-center justify-center text-2xl shadow-inner">${d.emoji}</div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="text-sm font-extrabold text-slate-800 leading-tight">${d.title}</h3>
+                                ${d.badge ? `<span class="bg-pink-100 text-pink-700 text-[10px] font-extrabold px-2 py-0.5 rounded-full">${d.badge}</span>` : ''}
+                            </div>
+                            <div class="mt-1.5 flex items-center gap-2">
+                                <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                                    <div class="h-full bg-amber-400 rounded-full" style="width:${pct}%"></div>
+                                </div>
+                                <span class="text-[11px] font-extrabold text-slate-400">${done}/${d.rounds.length} ${done === d.rounds.length ? '✅' : '⭐'}</span>
+                            </div>
+                        </div>
+                        <span class="text-slate-300 text-xl font-bold">›</span>
+                    </button>`;
+            }).join('');
+        }
+
+        function openDay(dayId) {
+            const day = [...BOEKJE_2, ...BOEKJE_1].find(d => d.id === dayId);
+            if (!day) return;
+            ui.day = day;
+            if (day.rounds.length === 1) {
+                startRound(day, day.rounds[0]);
+                return;
+            }
+            setHeaderTitle(day.emoji, day.title.split('—')[0].trim());
+            document.getElementById('dm-emoji').textContent = day.emoji;
+            document.getElementById('dm-title').textContent = day.title;
+            const badgeEl = document.getElementById('dm-badge');
+            if (day.badge) { badgeEl.textContent = day.badge; badgeEl.classList.remove('hidden'); }
+            else badgeEl.classList.add('hidden');
+
+            document.getElementById('dm-buttons').innerHTML = day.rounds.map((r, idx) => {
+                const done = save.completedRounds.includes(`${day.id}_${r.id}`);
+                const style = r.id === 'w' ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : r.id === 'z' ? 'bg-amber-50 border-amber-200 text-amber-900' : 'bg-sky-50 border-sky-200 text-sky-900';
+                return `
+                    <button onclick="startRoundByIndex(${idx})" class="flex items-center justify-between ${style} border-2 p-3.5 rounded-2xl font-extrabold btn-3d">
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="text-2xl shrink-0">${r.icon}</span>
+                            <div class="truncate">
+                                <div class="text-base leading-tight truncate">${r.label}</div>
+                                <div class="text-xs opacity-70 font-bold">${r.items.length} kaartjes</div>
+                            </div>
+                        </div>
+                        <span class="text-xl shrink-0 ml-2">${done ? '✅' : '➜'}</span>
+                    </button>`;
+            }).join('');
+            showScreen('screen-day-menu');
+        }
+
+        function startRoundByIndex(idx) {
+            if (ui.day && ui.day.rounds[idx]) startRound(ui.day, ui.day.rounds[idx]);
+        }
+
+        function startRound(day, round) {
+            ui.day = day;
+            ui.round = round;
+            ui.roundKey = `${day.id}_${round.id}`;
+            ui.queue = round.items.map(text => ({ text, storyTitle: round.storyTitle || null }));
+            ui.totalCards = ui.queue.length;
+            ui.completedCards = 0;
+            ui.combo = 0;
+
+            const lv = getPetLevelInfo(save.pet.xp);
+            setHeaderTitle(day.emoji, round.label);
+            document.getElementById('play-avatar-svg').innerHTML = renderAvatarSVG(save.avatar, 'normal');
+            document.getElementById('play-pet-svg').innerHTML = renderPetSVG(save.pet.species, lv.isGolden, false);
+            updateKleurhulpUI();
+            showScreen('screen-play');
+            updateProgressPath();
+            renderCurrentCard(true);
+        }
+
+        function replayCurrentSession() {
+            if (ui.day && ui.round) startRound(ui.day, ui.round);
+            else openTab('home');
+        }
+
+        function toggleKleurhulp() {
+            save.kleurhulpOn = !save.kleurhulpOn;
+            persistSave();
+            updateKleurhulpUI();
+            renderCurrentCard(false);
+        }
+
+        function updateKleurhulpUI() {
+            const btn = document.getElementById('kleurhulp-btn');
+            const hl = ui.day && ui.day.highlight ? ` (${ui.day.highlight})` : '';
+            btn.textContent = `🎨 Kleur${hl}`;
+            btn.className = save.kleurhulpOn
+                ? 'px-2.5 py-0.5 rounded-full border font-extrabold transition btn-3d bg-pink-100 border-pink-300 text-pink-700'
+                : 'px-2.5 py-0.5 rounded-full border font-extrabold transition btn-3d bg-slate-100 border-slate-200 text-slate-400';
+        }
+
+        function escapeHtml(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+        function formatReadingText(text) {
+            let safe = escapeHtml(text);
+            if (save.kleurhulpOn && ui.day && ui.day.highlight) {
+                const rx = new RegExp(`(${ui.day.highlight})`, 'gi');
+                safe = safe.replace(rx, '<span class="letter-highlight">$1</span>');
+            }
+            return safe;
+        }
+
+        function renderCurrentCard(animate = true) {
+            if (!ui.queue.length) { openTreasureChestScreen(); return; }
+            const item = ui.queue[0];
+            const card = document.getElementById('reading-card');
+            const textEl = document.getElementById('reading-text');
+            card.style.transform = '';
+            if (animate) { card.classList.remove('animate-card-pop'); void card.offsetWidth; card.classList.add('animate-card-pop'); }
+
+            document.getElementById('bonus-card-badge').classList.toggle('hidden', !item.isBonus);
+            card.classList.toggle('bonus-card-glow', !!item.isBonus);
+
+            const sub = document.getElementById('story-subtitle');
+            if (item.storyTitle) { sub.textContent = `📖 ${item.storyTitle}`; sub.classList.remove('hidden'); }
+            else sub.classList.add('hidden');
+
+            const len = item.text.length;
+            textEl.className = len <= 8
+                ? 'font-read font-bold text-slate-800 leading-tight text-6xl sm:text-8xl'
+                : len <= 24
+                    ? 'font-read font-bold text-slate-800 leading-snug text-3xl sm:text-5xl'
+                    : 'font-read font-bold text-slate-800 leading-snug text-2xl sm:text-4xl';
+            textEl.innerHTML = formatReadingText(item.text);
+        }
+
+        function updateProgressPath() {
+            const pct = ui.totalCards ? Math.min(100, Math.round((ui.completedCards / ui.totalCards) * 100)) : 0;
+            document.getElementById('progress-bar-fill').style.width = `${pct}%`;
+            document.getElementById('play-progress-text').textContent = `Kaartje ${Math.min(ui.completedCards + 1, ui.totalCards)} van ${ui.totalCards}`;
+            document.getElementById('play-combo-badge').textContent = `🌈 ${ui.combo}`;
+        }
+
+        function triggerReadingCheer(msg) {
+            const wrap = document.getElementById('play-buddies-wrap');
+            const av = document.getElementById('play-avatar-svg');
+            const bubble = document.getElementById('play-speech-bubble');
+            av.innerHTML = renderAvatarSVG(save.avatar, 'happy');
+            bubble.textContent = msg;
+            bubble.classList.remove('hidden');
+            wrap.classList.remove('cheer-jump');
+            void wrap.offsetWidth;
+            wrap.classList.add('cheer-jump');
+            clearTimeout(wrap._t);
+            wrap._t = setTimeout(() => {
+                av.innerHTML = renderAvatarSVG(save.avatar, 'normal');
+                bubble.classList.add('hidden');
+            }, 900);
+        }
+
+        function showFeedback(msg, isPurple = false) {
+            const fb = document.getElementById('feedback-banner');
+            fb.textContent = msg;
+            fb.className = `mt-4 min-h-[26px] text-sm sm:text-base font-extrabold transition-opacity duration-200 opacity-100 ${isPurple ? 'text-purple-600' : 'text-emerald-600'}`;
+            clearTimeout(fb._t);
+            fb._t = setTimeout(() => { fb.classList.remove('opacity-100'); fb.classList.add('opacity-0'); }, 1200);
+        }
+
+        function handleGood() {
+            if (!ui.queue.length) return;
+            const current = ui.queue.shift();
+            playGoodSound();
+            spawnConfetti(18);
+            triggerReadingCheer(['Knap! ⭐', 'Super! 🌟', 'Wauw! 💖', 'Topper! 🎉'][Math.floor(Math.random() * 4)]);
+
+            const earned = current.isBonus ? 2 : 1;
+            save.totalWordsRead += 1;
+            ui.completedCards += 1;
+            ui.combo += 1;
+            addStars(earned);
+
+            if (ui.combo > 0 && ui.combo % 5 === 0) {
+                playFanfareSound();
+                spawnConfetti(42);
+                addStars(5);
+                const toast = document.getElementById('combo-toast');
+                toast.classList.remove('hidden');
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => toast.classList.add('hidden'), 1600);
+            } else {
+                showFeedback(current.isBonus ? 'Wauw! Bonusster! +2 ⭐' : 'Super goed gelezen! +1 ⭐', false);
+            }
+
+            updateProgressPath();
+            if (ui.queue.length === 0) {
+                if (ui.roundKey && !save.completedRounds.includes(ui.roundKey)) {
+                    save.completedRounds.push(ui.roundKey);
+                    persistSave();
+                }
+                setTimeout(openTreasureChestScreen, 360);
+            } else {
+                renderCurrentCard(true);
+            }
+        }
+
+        function handleSilentRetry() {
+            if (!ui.queue.length) return;
+            const current = ui.queue.shift();
+            current.isBonus = true;
+            ui.queue.splice(Math.min(3, ui.queue.length), 0, current);
+            playSparkleSound();
+            showFeedback('Knap geprobeerd! Straks als Bonusster ✨', true);
+            renderCurrentCard(true);
+        }
+
+        // Swipe op de leeskaart
+        (function setupSwipe() {
+            const card = document.getElementById('reading-card');
+            let sx = 0, sy = 0, cx = 0, drag = false;
+            card.addEventListener('pointerdown', e => { if (ui.screen !== 'play') return; sx = e.clientX; sy = e.clientY; cx = 0; drag = true; card.style.transition = 'none'; });
+            card.addEventListener('pointermove', e => {
+                if (!drag) return;
+                const dx = e.clientX - sx, dy = e.clientY - sy;
+                if (Math.abs(dy) > Math.abs(dx) && Math.abs(dx) < 15) return;
+                cx = dx; card.style.transform = `translateX(${dx}px) rotate(${dx * 0.04}deg)`;
+            });
+            const end = () => {
+                if (!drag) return; drag = false; card.style.transition = 'transform 0.2s ease';
+                if (cx > 75) handleGood(); else if (cx < -75) handleSilentRetry(); else card.style.transform = '';
+            };
+            card.addEventListener('pointerup', end);
+            card.addEventListener('pointercancel', end);
+        })();
+
+        function openTreasureChestScreen() {
+            ui.chestTaps = 0;
+            document.getElementById('chest-phase').classList.remove('hidden');
+            document.getElementById('sticker-pick-phase').classList.add('hidden');
+            document.getElementById('post-sticker-actions').classList.add('hidden');
+            document.getElementById('mission-reward-note').classList.add('hidden');
+            document.getElementById('chest-taps-left').textContent = '3 keer';
+            [1, 2, 3].forEach(i => document.getElementById(`chest-dot-${i}`).className = 'w-4 h-4 rounded-full bg-amber-100 border-2 border-amber-400 transition-all');
+            spawnConfetti(30);
+            showScreen('screen-celebrate');
+        }
+
+        function tapChest() {
+            ui.chestTaps++;
+            const btn = document.getElementById('chest-btn');
+            const left = 3 - ui.chestTaps;
+            document.getElementById(`chest-dot-${ui.chestTaps}`).className = 'w-4 h-4 rounded-full bg-emerald-400 border-2 border-emerald-600 scale-125 transition-all';
+            if (left > 0) {
+                playSparkleSound();
+                document.getElementById('chest-taps-left').textContent = left === 1 ? 'nog 1 keer!' : `nog ${left} keer`;
+                btn.classList.remove('wobble-1', 'wobble-2'); void btn.offsetWidth;
+                btn.classList.add(ui.chestTaps === 1 ? 'wobble-1' : 'wobble-2');
+            } else {
+                playFanfareSound();
+                spawnConfetti(90);
+                // Beloningen: +25 sterren, +10 Hartjes-XP & +10 blijdschap voor diertje
+                save.pet.xp += 10;
+                save.pet.happy = Math.min(100, save.pet.happy + 10);
+                let bonusStars = 25;
+
+                // Dagmissie check!
+                const today = getTodayStr();
+                if (save.lastDailyMissionDate !== today) {
+                    save.lastDailyMissionDate = today;
+                    bonusStars += 20;
+                    save.pet.pantry.aardbei = (save.pet.pantry.aardbei || 0) + 1;
+                    document.getElementById('mission-reward-note').classList.remove('hidden');
+                }
+                addStars(bonusStars);
+
+                document.getElementById('chest-phase').classList.add('hidden');
+                showStickerChoices();
+            }
+        }
+
+        function showStickerChoices() {
+            const allStickers = [...STICKERS_SET_2, ...STICKERS_SET_1];
+            const locked = allStickers.filter(s => !save.unlockedStickers.includes(s));
+            document.getElementById('sticker-pick-phase').classList.remove('hidden');
+            if (!locked.length) {
+                addStars(20);
+                document.getElementById('sticker-pick-title').textContent = 'Alle stickers verzameld! 🌟';
+                document.getElementById('sticker-choices').innerHTML = '';
+                document.getElementById('post-sticker-actions').classList.remove('hidden');
+                return;
+            }
+            const opts = [...locked].sort(() => Math.random() - 0.5).slice(0, 3);
+            document.getElementById('sticker-choices').innerHTML = opts.map(s => `
+                <button onclick="pickSticker('${s}', this)" class="bg-amber-50 hover:bg-amber-100 border-4 border-amber-200 rounded-3xl p-4 text-5xl btn-3d shadow-sm">${s}</button>
+            `).join('');
+        }
+
+        function pickSticker(emoji, btnEl) {
+            document.querySelectorAll('#sticker-choices button').forEach(b => { b.disabled = true; if (b !== btnEl) b.classList.add('opacity-35', 'scale-90'); });
+            btnEl.classList.add('ring-4', 'ring-emerald-400', 'bg-emerald-50', 'scale-110');
+            if (!save.unlockedStickers.includes(emoji)) save.unlockedStickers.push(emoji);
+            persistSave();
+            playGoodSound();
+            spawnConfetti(40);
+            document.getElementById('post-sticker-actions').classList.remove('hidden');
+        }
+
+        /* ==========================================================================
+           11. TAMAGOTCHI PET WORLD ("🐾 Diertje")
+           ========================================================================== */
+        function renamePet(val) {
+            save.pet.name = val.trim() || 'Minoes';
+            persistSave();
+        }
+
+        function spawnRoomFloat(emoji, xPct = 50, yPct = 45) {
+            const layer = document.getElementById('pet-interactive-layer');
+            const el = document.createElement('div');
+            el.className = 'float-feedback text-3xl';
+            el.style.left = `${xPct}%`;
+            el.style.top = `${yPct}%`;
+            el.textContent = emoji;
+            layer.appendChild(el);
+            setTimeout(() => el.remove(), 950);
+        }
+
+        function getPetSpeechText() {
+            if (save.pet.hunger < 60) return 'Mmm, ik heb trek! 🍎';
+            if (save.pet.clean < 60) return 'Wil je mij kammen? 🪮';
+            if (save.pet.happy < 60) return 'Zullen we spelen of lezen? 📖';
+            return `Hoi! Ik ben super blij! 💖`;
+        }
+
+        function renderPetWorld() {
+            applyPetDecay();
+            const sp = PET_SPECIES.find(x => x.id === save.pet.species) || PET_SPECIES[0];
+            const lv = getPetLevelInfo(save.pet.xp);
+
+            document.getElementById('pet-badge-emoji').textContent = sp.emoji;
+            document.getElementById('pet-name-input').value = save.pet.name;
+            document.getElementById('pet-level-label').textContent = `Lv.${lv.lv} ${lv.title}`;
+            document.getElementById('pet-xp-fill').style.width = `${lv.pct}%`;
+
+            document.getElementById('pet-room-svg').innerHTML = renderPetRoomSVG();
+            document.getElementById('pet-main-svg').innerHTML = renderPetSVG(save.pet.species, lv.isGolden, save.pet.clean < 65);
+            document.getElementById('pet-speech-bubble').textContent = getPetSpeechText();
+
+            // Statusbalken
+            document.getElementById('stat-hunger-val').textContent = `${save.pet.hunger}%`;
+            document.getElementById('stat-hunger-bar').style.width = `${save.pet.hunger}%`;
+            document.getElementById('stat-clean-val').textContent = `${save.pet.clean}%`;
+            document.getElementById('stat-clean-bar').style.width = `${save.pet.clean}%`;
+            document.getElementById('stat-happy-val').textContent = `${save.pet.happy}%`;
+            document.getElementById('stat-happy-bar').style.width = `${save.pet.happy}%`;
+
+            // Mode knoppen
+            ['feed', 'groom', 'play', 'room'].forEach(m => {
+                document.getElementById(`pet-mode-${m}`).className = ui.petMode === m
+                    ? 'py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d bg-pink-500 border-pink-600 text-white shadow-sm'
+                    : 'py-2 px-1 rounded-2xl font-extrabold text-[11px] sm:text-xs border-2 btn-3d bg-slate-100 border-slate-200 text-slate-600';
+            });
+
+            // Interactieve laag resetten tenzij we in groom of play minigame zitten
+            const layer = document.getElementById('pet-interactive-layer');
+            if (ui.petMode !== 'groom' && !ui.playGameActive) {
+                layer.innerHTML = '';
+                layer.classList.add('pointer-events-none');
+            }
+
+            renderPetModeContent();
+        }
+
+        function setPetMode(mode) {
+            ui.petMode = mode;
+            ui.playGameActive = false;
+            if (mode === 'groom') setupGroomSpots();
+            renderPetWorld();
+        }
+
+        function renderPetModeContent() {
+            const el = document.getElementById('pet-mode-content');
+
+            if (ui.petMode === 'feed') {
+                const ownedSnacks = SNACKS.filter(s => (save.pet.pantry[s.id] || 0) > 0);
+                el.innerHTML = `
+                    <div class="space-y-3">
+                        <div class="bg-amber-50/80 rounded-2xl p-3 border border-amber-200">
+                            <div class="text-xs font-extrabold text-amber-800 mb-2">🎒 Voorraadkast (tik om te voeren):</div>
+                            ${ownedSnacks.length ? `
+                                <div class="flex flex-wrap gap-2">
+                                    ${ownedSnacks.map(s => `
+                                        <button onclick="feedPet('${s.id}')" class="bg-white hover:bg-amber-100 border-2 border-amber-300 rounded-2xl px-3 py-2 flex items-center gap-2 shadow-sm btn-3d">
+                                            <span class="text-2xl">${s.emoji}</span>
+                                            <div class="text-left">
+                                                <div class="text-xs font-extrabold text-slate-700 leading-tight">${s.name}</div>
+                                                <div class="text-[10px] font-extrabold text-amber-600">${save.pet.pantry[s.id]}x over</div>
+                                            </div>
+                                        </button>`).join('')}
+                                </div>
+                            ` : `<p class="text-xs font-bold text-slate-400">Je voorraadkast is leeg! Koop hieronder een lekker hapje met je sterren. ⭐</p>`}
+                        </div>
+
+                        <div>
+                            <div class="text-xs font-extrabold text-slate-500 mb-2">🛒 Dieren-Snackbar (kopen met sterren):</div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                ${SNACKS.map(s => {
+                                    const can = save.stars >= s.price;
+                                    return `
+                                        <button onclick="buySnack('${s.id}')" class="bg-slate-50 hover:bg-white border-2 border-slate-200 rounded-2xl p-2.5 flex flex-col items-center text-center gap-1 btn-3d">
+                                            <span class="text-3xl">${s.emoji}</span>
+                                            <span class="text-xs font-extrabold text-slate-700 leading-tight">${s.name}</span>
+                                            <span class="text-[10px] font-bold text-emerald-600">+${s.hunger}% 🍎</span>
+                                            <span class="w-full py-1 rounded-xl text-xs font-extrabold ${can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">⭐ ${s.price}</span>
+                                        </button>`;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>`;
+            } else if (ui.petMode === 'groom') {
+                el.innerHTML = `
+                    <div class="bg-sky-50 rounded-2xl p-3.5 border-2 border-sky-200 text-center space-y-3">
+                        <p class="text-xs sm:text-sm font-extrabold text-sky-800">
+                            Tik of wrijf over de plukjes &amp; belletjes op ${save.pet.name} in het kamertje hierboven! ✨
+                        </p>
+                        <div class="grid grid-cols-2 gap-2.5 max-w-sm mx-auto">
+                            <button onclick="setGroomTool('comb')" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 btn-3d ${ui.groomTool === 'comb' ? 'bg-amber-400 border-amber-500 text-amber-950 shadow' : 'bg-white border-sky-200 text-slate-600'}">
+                                🪮 Gouden Kam
+                            </button>
+                            <button onclick="setGroomTool('sponge')" class="py-2.5 px-3 rounded-2xl font-extrabold text-xs sm:text-sm border-2 btn-3d ${ui.groomTool === 'sponge' ? 'bg-sky-400 border-sky-500 text-white shadow' : 'bg-white border-sky-200 text-slate-600'}">
+                                🫧 Zeepbel-Spons
+                            </button>
+                        </div>
+                    </div>`;
+                renderGroomOverlay();
+            } else if (ui.petMode === 'play') {
+                el.innerHTML = `
+                    <div class="bg-pink-50 rounded-2xl p-3.5 border-2 border-pink-200 text-center space-y-2.5">
+                        <p class="text-xs sm:text-sm font-extrabold text-pink-800">
+                            Tik op ${save.pet.name} om te aaien 💖, of speel het vlinder-vangspel!
+                        </p>
+                        <button onclick="startButterflyGame()" class="py-2.5 px-5 bg-gradient-to-r from-pink-500 to-purple-500 text-white font-extrabold text-sm rounded-2xl shadow-[0_4px_0_#9333EA] btn-3d">
+                            🦋 Start Vlinders Vangen! (+20% Blij &amp; +8 XP)
+                        </button>
+                    </div>`;
+            } else {
+                // Hok inrichten & Nieuwe diertjes
+                const subCats = [
+                    { id: 'bg', label: '🎨 Behang' },
+                    { id: 'bed', label: '🛏️ Mandje' },
+                    { id: 'bowl', label: '🥣 Bakje' },
+                    { id: 'toy', label: '🧸 Speeltje' },
+                    { id: 'deco', label: '✨ Decor' },
+                    { id: 'pets', label: '🐾 Diertjes' }
+                ];
+                let gridHtml = '';
+                if (ui.roomSubCat === 'pets') {
+                    gridHtml = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${PET_SPECIES.map(p => {
+                        const owned = p.price === 0 || save.pet.ownedSpecies.includes(p.id);
+                        const active = save.pet.species === p.id;
+                        const can = save.stars >= p.price;
+                        return `
+                            <div class="bg-slate-50 rounded-2xl p-2.5 border-2 ${active ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'} flex flex-col items-center text-center gap-1">
+                                <div class="w-14 h-14">${renderPetSVG(p.id, false, false)}</div>
+                                <span class="text-xs font-extrabold text-slate-700">${p.label}</span>
+                                <button onclick="buyOrSelectPet('${p.id}')" class="w-full py-1.5 rounded-xl font-extrabold text-xs btn-3d ${active ? 'bg-emerald-500 text-white' : owned ? 'bg-pink-500 text-white' : can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">
+                                    ${active ? 'Gekozen ✓' : owned ? 'Kies' : `⭐ ${p.price}`}
+                                </button>
+                            </div>`;
+                    }).join('')}</div>`;
+                } else {
+                    const items = ROOM_ITEMS[ui.roomSubCat] || [];
+                    const ownedList = save.pet.ownedRoom[ui.roomSubCat] || [];
+                    const equipped = save.pet.room[ui.roomSubCat];
+                    gridHtml = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">${items.map(it => {
+                        const owned = it.price === 0 || ownedList.includes(it.id);
+                        const active = equipped === it.id;
+                        const can = save.stars >= it.price;
+                        return `
+                            <div class="bg-slate-50 rounded-2xl p-2.5 border-2 ${active ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'} flex flex-col items-center text-center gap-1.5">
+                                <span class="text-3xl">${it.emoji}</span>
+                                <span class="text-xs font-extrabold text-slate-700 leading-tight">${it.name}</span>
+                                <button onclick="buyOrEquipRoom('${ui.roomSubCat}','${it.id}')" class="w-full py-1.5 rounded-xl font-extrabold text-xs btn-3d ${active ? 'bg-emerald-500 text-white' : owned ? 'bg-pink-500 text-white' : can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">
+                                    ${active ? 'In hok ✓' : owned ? 'Zet neer' : `⭐ ${it.price}`}
+                                </button>
+                            </div>`;
+                    }).join('')}</div>`;
+                }
+
+                el.innerHTML = `
+                    <div class="space-y-2.5">
+                        <div class="flex gap-1.5 overflow-x-auto pb-1">
+                            ${subCats.map(c => `<button onclick="setRoomSubCat('${c.id}')" class="px-3 py-1.5 rounded-xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d ${ui.roomSubCat === c.id ? 'bg-purple-500 border-purple-600 text-white' : 'bg-slate-100 border-slate-200 text-slate-600'}">${c.label}</button>`).join('')}
+                        </div>
+                        ${gridHtml}
+                    </div>`;
+            }
+        }
+
+        function setRoomSubCat(cat) { ui.roomSubCat = cat; renderPetModeContent(); }
+        function setGroomTool(tool) { ui.groomTool = tool; setupGroomSpots(); renderPetModeContent(); }
+
+        function buySnack(id) {
+            const s = SNACKS.find(x => x.id === id);
+            if (!s || save.stars < s.price) return;
+            save.stars -= s.price;
+            save.pet.pantry[id] = (save.pet.pantry[id] || 0) + 1;
+            playSparkleSound();
+            persistSave();
+            renderPetWorld();
+        }
+
+        function feedPet(id) {
+            const s = SNACKS.find(x => x.id === id);
+            if (!s || !(save.pet.pantry[id] > 0)) return;
+            save.pet.pantry[id] -= 1;
+            save.pet.hunger = Math.min(100, save.pet.hunger + s.hunger);
+            save.pet.happy = Math.min(100, save.pet.happy + 5);
+            save.pet.xp += s.xp;
+            save.pet.lastTick = Date.now();
+            persistSave();
+
+            playMunchSound();
+            spawnRoomFloat(s.emoji, 50, 52);
+            spawnRoomFloat('💖', 62, 40);
+            const mainSvg = document.getElementById('pet-main-svg');
+            mainSvg.classList.remove('pet-munch'); void mainSvg.offsetWidth; mainSvg.classList.add('pet-munch');
+            setTimeout(renderPetWorld, 550);
+        }
+
+        // Interactief Kammen & Badderen
+        function setupGroomSpots() {
+            ui.groomSpots = [
+                { id: 1, x: 42, y: 46 },
+                { id: 2, x: 56, y: 42 },
+                { id: 3, x: 48, y: 62 },
+                { id: 4, x: 58, y: 58 },
+                { id: 5, x: 45, y: 54 }
+            ];
+        }
+
+        function renderGroomOverlay() {
+            const layer = document.getElementById('pet-interactive-layer');
+            layer.classList.remove('pointer-events-none');
+            const icon = ui.groomTool === 'comb' ? '✨' : '🫧';
+            layer.innerHTML = ui.groomSpots.map(sp => `
+                <button onclick="cleanSpot(${sp.id})" onpointerenter="if(event.buttons===1) cleanSpot(${sp.id})" style="left:${sp.x}%;top:${sp.y}%" class="absolute -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/80 border-2 border-sky-300 shadow-md flex items-center justify-center text-2xl animate-pulse cursor-pointer">
+                    ${icon}
+                </button>
+            `).join('');
+        }
+
+        function cleanSpot(id) {
+            ui.groomSpots = ui.groomSpots.filter(s => s.id !== id);
+            playSparkleSound();
+            save.pet.clean = Math.min(100, save.pet.clean + 15);
+            save.pet.xp += 2;
+            save.pet.lastTick = Date.now();
+            spawnRoomFloat(ui.groomTool === 'comb' ? '✨' : '🫧', 48 + (Math.random() * 14 - 7), 45);
+            persistSave();
+            renderGroomOverlay();
+            document.getElementById('stat-clean-val').textContent = `${save.pet.clean}%`;
+            document.getElementById('stat-clean-bar').style.width = `${save.pet.clean}%`;
+            if (ui.groomSpots.length === 0) {
+                save.pet.clean = 100;
+                save.pet.happy = Math.min(100, save.pet.happy + 8);
+                playGoodSound();
+                spawnConfetti(30);
+                persistSave();
+                renderPetWorld();
+            }
+        }
+
+        // Aaien & Vlinder-vangspel
+        function petTouchAction() {
+            if (ui.petMode === 'groom' || ui.playGameActive) return;
+            playSparkleSound();
+            save.pet.happy = Math.min(100, save.pet.happy + 5);
+            save.pet.xp += 1;
+            persistSave();
+            spawnRoomFloat('💖', 50, 42);
+            const mainSvg = document.getElementById('pet-main-svg');
+            mainSvg.classList.remove('cheer-jump'); void mainSvg.offsetWidth; mainSvg.classList.add('cheer-jump');
+            document.getElementById('stat-happy-val').textContent = `${save.pet.happy}%`;
+            document.getElementById('stat-happy-bar').style.width = `${save.pet.happy}%`;
+        }
+
+        function startButterflyGame() {
+            ui.playGameActive = true;
+            ui.playGameScore = 0;
+            spawnNextButterfly();
+        }
+
+        function spawnNextButterfly() {
+            const layer = document.getElementById('pet-interactive-layer');
+            layer.classList.remove('pointer-events-none');
+            const x = 18 + Math.random() * 64;
+            const y = 24 + Math.random() * 52;
+            layer.innerHTML = `
+                <div class="absolute top-2 right-3 bg-white/90 px-2.5 py-0.5 rounded-full text-xs font-extrabold text-pink-600 shadow">🦋 ${ui.playGameScore} / 5</div>
+                <button onclick="catchButterfly()" style="left:${x}%;top:${y}%" class="absolute -translate-x-1/2 -translate-y-1/2 text-5xl animate-bounce cursor-pointer select-none">🦋</button>
+            `;
+        }
+
+        function catchButterfly() {
+            ui.playGameScore++;
+            playGoodSound();
+            if (ui.playGameScore >= 5) {
+                ui.playGameActive = false;
+                save.pet.happy = Math.min(100, save.pet.happy + 20);
+                save.pet.xp += 8;
+                save.pet.lastTick = Date.now();
+                playFanfareSound();
+                spawnConfetti(35);
+                persistSave();
+                renderPetWorld();
+            } else {
+                spawnNextButterfly();
+            }
+        }
+
+        function buyOrEquipRoom(cat, id) {
+            const it = ROOM_ITEMS[cat].find(x => x.id === id);
+            if (!it) return;
+            const owned = it.price === 0 || save.pet.ownedRoom[cat].includes(id);
+            if (owned) {
+                save.pet.room[cat] = id;
+                playSparkleSound();
+                persistSave();
+                renderPetWorld();
+            } else if (save.stars >= it.price) {
+                save.stars -= it.price;
+                save.pet.ownedRoom[cat].push(id);
+                save.pet.room[cat] = id;
+                playFanfareSound();
+                spawnConfetti(40);
+                persistSave();
+                renderPetWorld();
+            }
+        }
+
+        function buyOrSelectPet(id) {
+            const p = PET_SPECIES.find(x => x.id === id);
+            if (!p) return;
+            const owned = p.price === 0 || save.pet.ownedSpecies.includes(id);
+            if (owned) {
+                save.pet.species = id;
+                playGoodSound();
+                persistSave();
+                renderPetWorld();
+            } else if (save.stars >= p.price) {
+                save.stars -= p.price;
+                save.pet.ownedSpecies.push(id);
+                save.pet.species = id;
+                save.pet.name = p.defaultName;
+                playFanfareSound();
+                spawnConfetti(50);
+                persistSave();
+                renderPetWorld();
+            }
+        }
+
+        /* ==========================================================================
+           12. POPPETJE STUDIO & BOETIEK ("👗 Poppetje")
+           ========================================================================== */
+        function setAvatarTab(t) { ui.avatarTab = t; renderAvatarStudio(); }
+        function updateAvatarName(v) { save.avatar.name = v.trim() || 'Sterre'; persistSave(); }
+
+        function renderAvatarStudio() {
+            document.getElementById('studio-avatar-svg').innerHTML = renderAvatarSVG(save.avatar, 'normal');
+            document.getElementById('avatar-name-input').value = save.avatar.name;
+
+            ['looks', 'outfits', 'acc', 'themes'].forEach(t => {
+                document.getElementById(`av-tab-${t}`).className = ui.avatarTab === t
+                    ? 'px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d bg-pink-500 border-pink-600 text-white shadow-sm'
+                    : 'px-3 py-2 rounded-2xl font-extrabold text-xs whitespace-nowrap border-2 btn-3d bg-slate-100 border-slate-200 text-slate-600';
+            });
+
+            const el = document.getElementById('avatar-content');
+            if (ui.avatarTab === 'looks') {
+                el.innerHTML = `
+                    <div class="space-y-2"><div class="text-xs font-extrabold text-slate-500">Huidskleur (gratis):</div>
+                        <div class="flex gap-2.5">${SKIN_TONES.map(s => `<button onclick="setLook('skin','${s.id}')" class="w-10 h-10 rounded-full border-4 btn-3d ${save.avatar.skin === s.id ? 'border-pink-500 scale-110' : 'border-white shadow'}" style="background:${s.color}"></button>`).join('')}</div>
+                    </div>
+                    <div class="space-y-2"><div class="text-xs font-extrabold text-slate-500">Oogkleur (gratis):</div>
+                        <div class="flex gap-2 flex-wrap">${EYE_COLORS.map(e => `<button onclick="setLook('eyeColor','${e.id}')" class="px-3 py-1.5 rounded-2xl border-2 text-xs font-extrabold flex items-center gap-1.5 btn-3d ${save.avatar.eyeColor === e.id ? 'bg-pink-50 border-pink-400 text-pink-700' : 'bg-slate-50 border-slate-200 text-slate-600'}"><span class="w-3.5 h-3.5 rounded-full" style="background:${e.color}"></span>${e.name}</button>`).join('')}</div>
+                    </div>
+                    <div class="space-y-2"><div class="text-xs font-extrabold text-slate-500">Kapsel (gratis):</div>
+                        <div class="flex gap-2 flex-wrap">${HAIRSTYLES.map(h => `<button onclick="setLook('hairstyle','${h.id}')" class="px-3 py-1.5 rounded-2xl border-2 text-xs font-extrabold btn-3d ${save.avatar.hairstyle === h.id ? 'bg-pink-500 border-pink-600 text-white' : 'bg-slate-50 border-slate-200 text-slate-600'}">${h.name}</button>`).join('')}</div>
+                    </div>
+                    <div class="space-y-2"><div class="text-xs font-extrabold text-slate-500">Haarkleur (gratis):</div>
+                        <div class="flex gap-2 flex-wrap">${HAIR_COLORS.map(h => `<button onclick="setLook('hairColor','${h.id}')" class="px-3 py-1.5 rounded-2xl border-2 text-xs font-extrabold flex items-center gap-1.5 btn-3d ${save.avatar.hairColor === h.id ? 'bg-pink-50 border-pink-400 text-pink-700' : 'bg-slate-50 border-slate-200 text-slate-600'}"><span class="w-3.5 h-3.5 rounded-full" style="background:${h.main}"></span>${h.name}</button>`).join('')}</div>
+                    </div>`;
+            } else if (ui.avatarTab === 'outfits') {
+                el.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${OUTFITS.map(o => {
+                    const owned = o.price === 0 || save.ownedOutfits.includes(o.id);
+                    const active = save.avatar.outfit === o.id;
+                    const can = save.stars >= o.price;
+                    return `<div class="bg-slate-50 rounded-2xl p-3 border-2 ${active ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'} flex flex-col items-center text-center gap-1.5">
+                        <span class="text-3xl">${o.emoji}</span>
+                        <span class="text-xs font-extrabold text-slate-700">${o.name}</span>
+                        <button onclick="buyOutfit('${o.id}')" class="w-full py-1.5 rounded-xl font-extrabold text-xs btn-3d ${active ? 'bg-emerald-500 text-white' : owned ? 'bg-pink-500 text-white' : can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">${active ? 'Aan ✓' : owned ? 'Doe aan' : `⭐ ${o.price}`}</button>
+                    </div>`;
+                }).join('')}</div>`;
+            } else if (ui.avatarTab === 'acc') {
+                el.innerHTML = `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">${ACCESSORIES.map(a => {
+                    const owned = save.ownedAccessories.includes(a.id);
+                    const active = save.avatar[a.slot] === a.id;
+                    const can = save.stars >= a.price;
+                    return `<div class="bg-slate-50 rounded-2xl p-3 border-2 ${active ? 'border-emerald-400 bg-emerald-50/40' : 'border-slate-200'} flex flex-col items-center text-center gap-1.5">
+                        <span class="text-3xl">${a.emoji}</span>
+                        <span class="text-xs font-extrabold text-slate-700">${a.name}</span>
+                        <button onclick="buyAccessory('${a.id}')" class="w-full py-1.5 rounded-xl font-extrabold text-xs btn-3d ${active ? 'bg-emerald-500 text-white' : owned ? 'bg-pink-500 text-white' : can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">${active ? 'Uitdoen' : owned ? 'Doe aan' : `⭐ ${a.price}`}</button>
+                    </div>`;
+                }).join('')}</div>`;
+            } else {
+                el.innerHTML = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">${THEMES.map(t => {
+                    const owned = t.price === 0 || save.unlockedThemes.includes(t.id);
+                    const active = save.activeTheme === t.id;
+                    const can = save.stars >= t.price;
+                    return `<div class="rounded-2xl p-3 border-2 ${active ? 'border-emerald-400' : 'border-slate-200'} bg-gradient-to-br ${t.preview} flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2.5"><span class="text-2xl bg-white/80 w-10 h-10 rounded-xl flex items-center justify-center">${t.emoji}</span><span class="font-extrabold text-slate-800 text-xs sm:text-sm">${t.name}</span></div>
+                        <button onclick="buyTheme('${t.id}')" class="px-3 py-1.5 rounded-xl font-extrabold text-xs btn-3d ${active ? 'bg-emerald-500 text-white' : owned ? 'bg-pink-500 text-white' : can ? 'bg-amber-400 text-amber-950' : 'bg-slate-200 text-slate-400'}">${active ? 'Aan ✓' : owned ? 'Kies' : `⭐ ${t.price}`}</button>
+                    </div>`;
+                }).join('')}</div>`;
+            }
+        }
+
+        function setLook(k, v) { save.avatar[k] = v; playSparkleSound(); persistSave(); renderAvatarStudio(); }
+        function buyOutfit(id) {
+            const o = OUTFITS.find(x => x.id === id); if (!o) return;
+            if (o.price === 0 || save.ownedOutfits.includes(id)) { save.avatar.outfit = id; playGoodSound(); persistSave(); renderAvatarStudio(); }
+            else if (save.stars >= o.price) { save.stars -= o.price; save.ownedOutfits.push(id); save.avatar.outfit = id; playFanfareSound(); spawnConfetti(40); persistSave(); renderAvatarStudio(); }
+        }
+        function buyAccessory(id) {
+            const a = ACCESSORIES.find(x => x.id === id); if (!a) return;
+            if (save.ownedAccessories.includes(id)) { save.avatar[a.slot] = save.avatar[a.slot] === id ? null : id; playSparkleSound(); persistSave(); renderAvatarStudio(); }
+            else if (save.stars >= a.price) { save.stars -= a.price; save.ownedAccessories.push(id); save.avatar[a.slot] = id; playFanfareSound(); spawnConfetti(40); persistSave(); renderAvatarStudio(); }
+        }
+        function buyTheme(id) {
+            const t = THEMES.find(x => x.id === id); if (!t) return;
+            if (t.price === 0 || save.unlockedThemes.includes(id)) { save.activeTheme = id; applyTheme(); playGoodSound(); persistSave(); renderAvatarStudio(); }
+            else if (save.stars >= t.price) { save.stars -= t.price; save.unlockedThemes.push(id); save.activeTheme = id; applyTheme(); playFanfareSound(); spawnConfetti(50); persistSave(); renderAvatarStudio(); }
+        }
+
+        /* ==========================================================================
+           13. STICKERBOEK 2.0 ("🎨 Stickers")
+           ========================================================================== */
+        const SCENE_DECORS = {
+            weide: `<div class="absolute top-3 right-6 text-4xl">☀️</div><div class="absolute bottom-14 left-4 text-5xl">🌳</div><div class="absolute bottom-16 right-6 text-6xl">🌲</div><div class="absolute bottom-3 left-1/3 text-3xl">🌼</div>`,
+            kasteel: `<div class="absolute top-4 left-8 text-5xl">🌈</div><div class="absolute bottom-16 right-8 text-7xl">🏰</div><div class="absolute bottom-4 left-8 text-3xl">🌷</div>`,
+            snoep: `<div class="absolute top-3 right-6 text-4xl">🍭</div><div class="absolute bottom-14 left-6 text-5xl">🧁</div><div class="absolute bottom-4 right-8 text-4xl">🍩</div>`,
+            sneeuw: `<div class="absolute top-3 right-6 text-4xl">☀️</div><div class="absolute bottom-16 left-4 text-6xl">🏔️</div><div class="absolute bottom-4 left-1/2 text-3xl">⛄</div>`
+        };
+
+        function setScene(s) { save.currentScene = s; ui.selectedStickerId = null; persistSave(); renderStickerWorld(); }
+        function setStickerTraySet(num) { ui.stickerTraySet = num; renderStickerWorld(); }
+        function clearCurrentScene() { save.stickerScenes[save.currentScene || 'weide'] = []; ui.selectedStickerId = null; persistSave(); renderStickerWorld(); }
+
+        function renderStickerWorld() {
+            const sc = save.currentScene || 'weide';
+            const canvas = document.getElementById('sticker-canvas');
+            canvas.className = `relative w-full h-72 sm:h-96 rounded-3xl border-4 border-white shadow-inner overflow-hidden scene-${sc}`;
+            document.getElementById('scene-decor').innerHTML = SCENE_DECORS[sc] || '';
+
+            ['weide', 'kasteel', 'snoep', 'sneeuw'].forEach(s => {
+                document.getElementById(`scene-btn-${s}`).className = sc === s
+                    ? 'py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d bg-pink-400 border-pink-500 text-white'
+                    : 'py-2 px-1 rounded-2xl font-extrabold text-xs border-2 btn-3d bg-slate-100 border-slate-200 text-slate-600';
+            });
+
+            document.getElementById('st-set-2').className = ui.stickerTraySet === 2 ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-amber-400 text-amber-950' : 'px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-white text-slate-600 border border-amber-200';
+            document.getElementById('st-set-1').className = ui.stickerTraySet === 1 ? 'px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-amber-400 text-amber-950' : 'px-2.5 py-1 rounded-xl text-xs font-extrabold btn-3d bg-white text-slate-600 border border-amber-200';
+
+            const list = save.stickerScenes[sc] || [];
+            const layer = document.getElementById('placed-stickers-layer');
+            layer.innerHTML = '';
+            list.forEach(item => {
+                const el = document.createElement('div');
+                el.className = `placed-sticker select-none ${ui.selectedStickerId === item.id ? 'selected' : ''}`;
+                el.style.left = `${item.x}%`; el.style.top = `${item.y}%`; el.style.fontSize = `${item.size || 52}px`;
+                el.textContent = item.emoji;
+                el.addEventListener('pointerdown', e => {
+                    e.preventDefault(); e.stopPropagation();
+                    ui.selectedStickerId = item.id;
+                    updateEditBar();
+                    document.querySelectorAll('.placed-sticker').forEach(n => n.classList.remove('selected'));
+                    el.classList.add('selected');
+                    el.setPointerCapture(e.pointerId);
+                    const rect = canvas.getBoundingClientRect();
+                    const onMove = ev => {
+                        item.x = Math.max(6, Math.min(94, ((ev.clientX - rect.left) / rect.width) * 100));
+                        item.y = Math.max(10, Math.min(90, ((ev.clientY - rect.top) / rect.height) * 100));
+                        el.style.left = `${item.x}%`; el.style.top = `${item.y}%`;
+                    };
+                    const onUp = () => { el.removeEventListener('pointermove', onMove); el.removeEventListener('pointerup', onUp); persistSave(); };
+                    el.addEventListener('pointermove', onMove); el.addEventListener('pointerup', onUp);
+                });
+                layer.appendChild(el);
+            });
+            updateEditBar();
+
+            const pool = ui.stickerTraySet === 2 ? STICKERS_SET_2 : STICKERS_SET_1;
+            const ownedInSet = pool.filter(s => save.unlockedStickers.includes(s));
+            document.getElementById('sticker-tray').innerHTML = ownedInSet.length
+                ? ownedInSet.map(s => `<button onclick="placeStickerOnCanvas('${s}')" class="bg-white hover:bg-amber-100 border-2 border-amber-200 rounded-2xl w-12 h-12 flex items-center justify-center text-2xl shadow-sm btn-3d">${s}</button>`).join('')
+                : `<p class="text-xs font-bold text-slate-400 py-2">Lees een rondje om nieuwe stickers uit deze set vrij te spelen! 🎁</p>`;
+        }
+
+        function updateEditBar() {
+            const bar = document.getElementById('sticker-edit-bar');
+            const sel = (save.stickerScenes[save.currentScene || 'weide'] || []).find(x => x.id === ui.selectedStickerId);
+            if (sel) { document.getElementById('edit-sticker-emoji').textContent = sel.emoji; bar.classList.remove('hidden'); }
+            else bar.classList.add('hidden');
+        }
+        function placeStickerOnCanvas(emoji) {
+            const sc = save.currentScene || 'weide';
+            const item = { id: Date.now() + Math.random(), emoji, x: 22 + Math.random() * 56, y: 25 + Math.random() * 50, size: 52 };
+            save.stickerScenes[sc].push(item);
+            ui.selectedStickerId = item.id;
+            playSparkleSound(); persistSave(); renderStickerWorld();
+        }
+        function resizeSelectedSticker(delta) {
+            const sel = (save.stickerScenes[save.currentScene || 'weide'] || []).find(x => x.id === ui.selectedStickerId);
+            if (!sel) return;
+            sel.size = Math.max(28, Math.min(96, (sel.size || 52) + delta));
+            persistSave(); renderStickerWorld();
+        }
+        function deleteSelectedSticker() {
+            const sc = save.currentScene || 'weide';
+            save.stickerScenes[sc] = (save.stickerScenes[sc] || []).filter(x => x.id !== ui.selectedStickerId);
+            ui.selectedStickerId = null;
+            persistSave(); renderStickerWorld();
+        }
+
+        /* ==========================================================================
+           14. OUDER-MENU (TESTKNOP, BACK-UP & V2 MIGRATIE)
+           ========================================================================== */
+        function encodeBackup(obj) {
+            const bytes = new TextEncoder().encode(JSON.stringify(obj));
+            let bin = ''; bytes.forEach(b => bin += String.fromCharCode(b));
+            return btoa(bin);
+        }
+        function decodeBackup(code) {
+            const bin = atob(code.trim());
+            const bytes = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            return JSON.parse(new TextDecoder().decode(bytes));
+        }
+
+        function showParentToast(msg, ok = true) {
+            const el = document.getElementById('parent-toast');
+            el.textContent = msg;
+            el.className = `rounded-2xl px-3.5 py-2 text-xs font-extrabold text-center ${ok ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'}`;
+            el.classList.remove('hidden');
+            clearTimeout(el._t); el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+        }
+
+        function updateParentModalUI() {
+            document.getElementById('backup-code-output').value = encodeBackup(save);
+            document.getElementById('parent-stars-count').textContent = save.stars;
+            document.getElementById('parent-stars-input').value = save.stars;
+        }
+
+        function openParentModal() {
+            document.getElementById('backup-code-input').value = '';
+            hideResetConfirm();
+            updateParentModalUI();
+            document.getElementById('parent-modal').classList.remove('hidden');
+        }
+        function closeParentModal() { document.getElementById('parent-modal').classList.add('hidden'); }
+
+        function testMakePetNeedy() {
+            save.pet.hunger = 35;
+            save.pet.clean = 35;
+            save.pet.happy = 40;
+            save.pet.lastTick = Date.now();
+            persistSave();
+            closeParentModal();
+            openTab('pet');
+        }
+
+        function copyBackupCode() {
+            const ta = document.getElementById('backup-code-output');
+            ta.select(); ta.setSelectionRange(0, 99999);
+            try { document.execCommand('copy'); showParentToast('✅ Back-upcode gekopieerd!'); }
+            catch (e) { showParentToast('Selecteer de tekst en kopieer handmatig.', false); }
+        }
+
+        function restoreBackupCode() {
+            const raw = document.getElementById('backup-code-input').value.trim();
+            if (!raw) { showParentToast('Plak eerst een back-upcode.', false); return; }
+            try {
+                const r = decodeBackup(raw);
+                if (typeof r.stars !== 'number') throw new Error('Ongeldig');
+                const d = getDefaultSave();
+                const mergedStickers = Array.from(new Set([...(r.unlockedStickers || []), ...(r.stickers || []), ...d.unlockedStickers]));
+                save = {
+                    ...d,
+                    ...r,
+                    stars: r.stars,
+                    totalWordsRead: r.totalWordsRead || r.wordsRead || 0,
+                    unlockedStickers: mergedStickers,
+                    pet: typeof r.pet === 'object' ? { ...d.pet, ...r.pet } : d.pet,
+                    avatar: { ...d.avatar, ...(r.avatar || {}) },
+                    stickerScenes: { ...d.stickerScenes, ...(r.stickerScenes || {}) }
+                };
+                applyTheme();
+                persistSave();
+                updateParentModalUI();
+                openTab('home');
+                showParentToast('🎉 Voortgang hersteld!');
+            } catch (e) {
+                showParentToast('❌ Ongeldige back-upcode.', false);
+            }
+        }
+
+        function adjustStars(delta) {
+            save.stars = Math.max(0, save.stars + delta);
+            persistSave();
+            updateParentModalUI();
+            showParentToast(`⭐ Sterren aangepast naar ${save.stars}`);
+        }
+        function setExactStars() {
+            const val = parseInt(document.getElementById('parent-stars-input').value, 10);
+            if (isNaN(val) || val < 0) return;
+            save.stars = val;
+            persistSave();
+            updateParentModalUI();
+            showParentToast(`⭐ Sterren ingesteld op ${save.stars}`);
+        }
+
+        function showResetConfirm() { document.getElementById('btn-reset-step1').classList.add('hidden'); document.getElementById('reset-confirm-box').classList.remove('hidden'); }
+        function hideResetConfirm() { document.getElementById('btn-reset-step1').classList.remove('hidden'); document.getElementById('reset-confirm-box').classList.add('hidden'); }
+        function confirmResetAll() { save = getDefaultSave(); applyTheme(); persistSave(); hideResetConfirm(); closeParentModal(); openTab('home'); }
+
+        /* ==========================================================================
+           15. TOETSENBORD & OPSTARTEN
+           ========================================================================== */
+        document.addEventListener('keydown', e => {
+            if (ui.screen !== 'play') return;
+            if (e.code === 'Space' || e.code === 'ArrowRight' || e.code === 'Enter') { e.preventDefault(); handleGood(); }
+            else if (e.code === 'ArrowLeft' || e.key === 'b' || e.key === 'B') { e.preventDefault(); handleSilentRetry(); }
+        });
+
+        window.onload = function () {
+            loadSave();
+            applyTheme();
+            openTab('home');
+        };
+    </script>
+</body>
+</html>
